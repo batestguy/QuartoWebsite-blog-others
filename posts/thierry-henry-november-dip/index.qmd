@@ -1,0 +1,389 @@
+---
+title: "Does form really dip in November?"
+description: "A stratified sample of 2,378 player-seasons across eight leagues and three seasons tests whether November ratings fall below the same player's other months — and whether any fall is bigger than the noise."
+date: 2026-11-27
+categories:
+  - stats-cases
+tags:
+  - player ratings
+  - form
+  - workload
+  - mixed models
+  - scraping
+engine: knitr
+code-fold: true
+code-summary: "Show the analysis"
+image: thumbnail.png
+image-alt: "Twelve monthly rating points with confidence intervals and November highlighted, showing where the year's high and low points fall."
+---
+
+```{r}
+#| label: setup-top
+#| include: false
+#| message: false
+#| warning: false
+source("analysis.R")
+```
+
+## Question
+
+Thierry Henry says his national-team coaches warned him about a November dip in form. Is there one? And if the ratings fall, is the fall bigger than the noise?
+
+## Claim
+
+<figure class="portrait-inline">
+<img src="thierry-henry.jpg" alt="Thierry Henry, in a white France shirt, smiling and waving from an open-top bus in 1998.">
+<figcaption>Thierry Henry in Paris, July 1998. Philippe Roos / Wikimedia Commons, CC BY-SA 2.0.</figcaption>
+</figure>
+
+The claim comes from a CBS Sports Golazo short, *UCL Today*: "Thierry recalls being warned by his national team coaches about the November dip in form" ([clip](https://www.youtube.com/shorts/62jjflTCBh8)). It is a warning he remembers, not a measurement he published.
+
+Turned into something a dataset can answer:
+
+> **H1.** A player's average match rating in November is lower than the same player's average in the other months of the same season.
+
+The post tests that sentence. It does not test the second half of the pundit claim — that teams dip because players do. That is a separate link, and it is left open at the end.
+
+## Counter-claim
+
+Two reasons a November number can fall without form falling.
+
+November is not a clean month. The fixture list changes, European midweeks and an international break arrive together, and the opponents are whoever the calendar sends. A rating also carries the team and the opponent inside it. If November's schedule is harder, the ratings fall and nothing about the player has changed.
+
+The second reason is arithmetic. A single match rating moves around a lot: the standard deviation in this sample is `r sprintf("%.2f", results$rating_sd)` points. A monthly average of five or six matches still has a standard error near `r sprintf("%.2f", results$rating_sd / sqrt(5))`. A dip has to clear that before it means anything.
+
+That is what the equivalence bound below is for.
+
+## Setup
+
+The draw is 2,391 player-league rows from **1,853 players**. Thirteen players moved between two sampled leagues in the same season and appear twice, leaving **2,378 distinct player-seasons**, of which 2,281 have at least one rated match. The draw is 25 per position per league per season from eight leagues — England, Spain, Italy, Germany, France, the Netherlands, Portugal and Belgium — across 2023-24, 2024-25 and 2025-26, seeded at 20261127 and frozen before any rating was scraped.
+
+The ratings are FotMob's, for every club competition plus competitive senior internationals. Friendlies and age-group football are out. A month enters a player's average only if he played **450 minutes** in it — five full matches — and a player needs three other such months to be compared with himself.
+
+Every number is tagged: **(data)** counted in the file, **(model)** fitted, **(proof)** arithmetic.
+
+```{r}
+#| label: setup
+#| message: false
+#| warning: false
+#| output: false
+
+library(plotly)
+
+pal <- c(gk = "#6d28d9", df = "#0e7490", mf = "#0f766e", fw = "#b45309",
+         ink = "#57606a", grey = "#b8c0c9", nov = "#0f766e",
+         worst = "#b45309")
+grid <- "#d7dce1"
+
+res <- results
+adj <- res$adjusted
+verdict_text <- switch(
+  res$verdict,
+  meaningful_dip = "a meaningful dip",
+  no_meaningful_dip = "no meaningful dip",
+  inconclusive = "inconclusive"
+)
+inside_bound <- adj$lo90 > -res$bound && adj$hi90 < res$bound
+n_raw_sig <- sum(res$subgroups$p < 0.05)
+direction <- if (adj$estimate < 0) "lower" else "higher"
+```
+
+## The analysis
+
+### The month curve
+
+Index each player-season to its own mean, so the curve is not a composition effect, and November sits at `r sprintf("%+.3f", res$curve$mean_deviation[res$curve$month == 11])` rating points from the player's own year (model). The interval runs from `r sprintf("%+.3f", res$curve$lo[res$curve$month == 11])` to `r sprintf("%+.3f", res$curve$hi[res$curve$month == 11])`.
+
+The highest month is `r month.name[res$curve$month[which.max(res$curve$mean_deviation)]]`, at `r sprintf("%+.3f", max(res$curve$mean_deviation))`; the lowest is `r month.name[res$curve$month[which.min(res$curve$mean_deviation)]]`, at `r sprintf("%+.3f", min(res$curve$mean_deviation))` (model). Neither is November. June and July are left out of the figure: the sample holds one July player-month and eight in June, which is off-season noise, not form.
+
+```{r}
+#| label: fig-month-curve
+#| echo: false
+#| fig-cap: "November is not the low point of the player's own year."
+#| fig-height: 4.1
+
+cv <- res$curve
+cv$col <- ifelse(cv$month == 11L, pal[["nov"]], pal[["grey"]])
+
+f1 <- plot_ly(data = cv, x = ~month, y = ~mean_deviation, type = "bar",
+  marker = list(color = ~col, line = list(width = 0)),
+  hovertemplate = "%{x}: %{y:+.3f}<extra></extra>")
+f1 <- add_trace(f1, x = ~month, y = ~mean_deviation, type = "scatter",
+  mode = "markers", marker = list(color = ~col, size = 0.1),
+  error_y = list(type = "data", symmetric = FALSE,
+    array = ~(hi - mean_deviation), arrayminus = ~(mean_deviation - lo),
+    color = pal[["ink"]], thickness = 1.1, width = 4),
+  hoverinfo = "skip", showlegend = FALSE)
+f1 <- layout(f1,
+  margin = list(l = 10, r = 20, t = 30, b = 10),
+  showlegend = FALSE, bargap = 0.35,
+  shapes = list(list(type = "line", xref = "paper", x0 = 0, x1 = 1,
+    y0 = 0, y1 = 0, line = list(color = pal[["ink"]], width = 1, dash = "dot"))),
+  annotations = list(list(
+    x = 11, y = cv$hi[cv$month == 11L], yanchor = "bottom", showarrow = FALSE,
+    text = sprintf("November %+.3f", cv$mean_deviation[cv$month == 11L]),
+    font = list(size = 12, color = pal[["nov"]]))),
+  xaxis = list(title = "", tickmode = "array", tickvals = 1:12,
+    ticktext = month.abb, tickfont = list(size = 12), gridcolor = grid,
+    zeroline = FALSE),
+  yaxis = list(title = "rating points from the player's own average",
+    gridcolor = grid, zeroline = FALSE, tickfont = list(size = 12)))
+
+config(f1, displayModeBar = FALSE)
+```
+
+*Pattern: the bars drift across the year; November is an ordinary month, and neither the high nor the low is November.*
+
+### Each player against himself
+
+The headline contrast is within the player-season: November's minutes-weighted average minus the same player's average across his other qualifying months (proof). It covers `r res$main$n` player-seasons, and the mean difference is `r sprintf("%+.3f", res$main$mean)` rating points, 95% interval `r sprintf("%+.3f", res$main$lo)` to `r sprintf("%+.3f", res$main$hi)` (model).
+
+That interval is wide because the player is the only comparison. The adjusted model below uses every match and tightens it.
+
+```{r}
+#| label: fig-within
+#| echo: false
+#| fig-cap: "The within-player differences centre on zero; the shaded band is the equivalence bound."
+#| fig-height: 4.0
+
+wp <- read.csv("data/within_player.csv")
+br <- hist(wp$delta, breaks = 30, plot = FALSE)
+mid <- (br$breaks[-1] + br$breaks[-length(br$breaks)]) / 2
+width <- diff(br$breaks)[1]
+mean_d <- mean(wp$delta)
+inside <- mean(abs(wp$delta) < res$bound)
+
+f2 <- plot_ly(x = mid, y = br$counts, type = "bar", width = width,
+  marker = list(color = pal[["grey"]], line = list(width = 0)),
+  hovertemplate = "%{x:+.2f}: %{y} player-seasons<extra></extra>")
+f2 <- layout(f2,
+  margin = list(l = 10, r = 20, t = 30, b = 10),
+  showlegend = FALSE, bargap = 0.02,
+  shapes = list(
+    list(type = "rect", xref = "x", yref = "paper", x0 = -res$bound,
+      x1 = res$bound, y0 = 0, y1 = 1, fillcolor = "rgba(15, 118, 110, 0.10)",
+      line = list(width = 0)),
+    list(type = "line", xref = "paper", x0 = 0, x1 = 0, y0 = 0, y1 = 1,
+      line = list(color = pal[["ink"]], width = 1, dash = "dot")),
+    list(type = "line", x0 = mean_d, x1 = mean_d, y0 = 0, y1 = 1,
+      yref = "paper", line = list(color = pal[["nov"]], width = 2))),
+  annotations = list(list(
+    x = mean_d, y = 1, yref = "paper", yanchor = "bottom", xanchor = "center",
+    showarrow = FALSE, text = sprintf("mean %+.3f", mean_d),
+    font = list(size = 12, color = pal[["nov"]]))),
+  xaxis = list(title = "November minus the player's other months (rating points)",
+    gridcolor = grid, zeroline = FALSE, tickfont = list(size = 12)),
+  yaxis = list(title = "player-seasons", gridcolor = grid, zeroline = FALSE,
+    tickfont = list(size = 12)))
+
+config(f2, displayModeBar = FALSE)
+```
+
+*Pattern: a bell around zero; `r sprintf("%.0f%%", 100 * inside)` of player-seasons sit inside ±0.10.*
+
+### The model, and what moves the answer
+
+The adjusted model regresses the match rating on a November indicator, position, league, season, home advantage, opponent strength, minutes and competition type, with a random intercept per player (model). The raw model is the same contrast with no adjustment.
+
+Raw: `r sprintf("%+.3f", res$raw$estimate)` points, 95% interval `r sprintf("%+.3f", res$raw$lo95)` to `r sprintf("%+.3f", res$raw$hi95)` (model). Adjusted: `r sprintf("%+.3f", res$adjusted$estimate)`, `r sprintf("%+.3f", res$adjusted$lo95)` to `r sprintf("%+.3f", res$adjusted$hi95)` (model). Adjustment moves the estimate by `r sprintf("%+.3f", res$adjusted$estimate - res$raw$estimate)` points — small enough that the schedule is not doing the work.
+
+The worst-case bound is the exception. Count every player who fell short of 450 November minutes as though he had scored his own tenth percentile, and the estimate drops to `r sprintf("%+.3f", res$worst_case$mean)` (model), 95% interval `r sprintf("%+.3f", res$worst_case$lo)` to `r sprintf("%+.3f", res$worst_case$hi)`. That is the cost of the players who disappear, and it is why the absence analysis below exists. Even this bound stays inside ±0.10.
+
+```{r}
+#| label: fig-forest
+#| echo: false
+#| fig-cap: "Raw, adjusted and season-by-season estimates sit on zero; the worst case does not."
+#| fig-height: 4.3
+
+fr <- data.frame(
+  label = c("Raw", "Adjusted", "2023-24", "2024-25", "2025-26", "Worst case"),
+  est = c(res$raw$estimate, res$adjusted$estimate, res$seasons$estimate,
+          res$worst_case$mean),
+  lo = c(res$raw$lo95, res$adjusted$lo95, res$seasons$lo95,
+         res$worst_case$lo),
+  hi = c(res$raw$hi95, res$adjusted$hi95, res$seasons$hi95,
+         res$worst_case$hi),
+  col = c(pal[["grey"]], pal[["nov"]], rep(pal[["grey"]], 3), pal[["worst"]])
+)
+fr$label <- factor(fr$label, levels = rev(fr$label))
+
+f3 <- plot_ly(data = fr, x = ~est, y = ~label, type = "scatter",
+  mode = "markers", marker = list(color = ~col, size = 10),
+  error_x = list(type = "data", symmetric = FALSE,
+    array = ~(hi - est), arrayminus = ~(est - lo),
+    color = pal[["ink"]], thickness = 1.2, width = 6),
+  hovertemplate = "%{y}: %{x:+.3f}<extra></extra>")
+
+f3 <- layout(f3,
+  margin = list(l = 10, r = 30, t = 30, b = 10), showlegend = FALSE,
+  shapes = list(
+    list(type = "line", yref = "paper", y0 = 0, y1 = 1, x0 = 0, x1 = 0,
+      line = list(color = pal[["ink"]], width = 1, dash = "dot")),
+    list(type = "line", yref = "paper", y0 = 0, y1 = 1,
+      x0 = -res$bound, x1 = -res$bound,
+      line = list(color = pal[["nov"]], width = 1, dash = "dash")),
+    list(type = "line", yref = "paper", y0 = 0, y1 = 1,
+      x0 = res$bound, x1 = res$bound,
+      line = list(color = pal[["nov"]], width = 1, dash = "dash"))),
+  xaxis = list(title = "November effect (rating points)",
+    gridcolor = grid, zeroline = FALSE, tickfont = list(size = 12)),
+  yaxis = list(title = "", tickfont = list(size = 12), gridcolor = grid))
+
+config(f3, displayModeBar = FALSE)
+```
+
+*Pattern: five estimates straddle zero; the pessimistic bound is the only one wholly below it.*
+
+### Where the dip lives, if anywhere
+
+Split the within-player contrast by league and position at the looser 270-minute threshold — the 450-minute cells are too thin to split — and keep the `r nrow(res$subgroups)` cells with at least ten player-seasons (model). `r sum(res$subgroups$p_bh < 0.05)` survive Benjamini–Hochberg at 5%; `r n_raw_sig` clear zero on their own and then do not (model). The largest positive is `r sprintf("%+.3f", max(res$subgroups$mean_delta))` for `r res$subgroups$league[which.max(res$subgroups$mean_delta)]` `r res$subgroups$position[which.max(res$subgroups$mean_delta)]`; the largest negative is `r sprintf("%+.3f", min(res$subgroups$mean_delta))` for `r res$subgroups$league[which.min(res$subgroups$mean_delta)]` `r res$subgroups$position[which.min(res$subgroups$mean_delta)]` (model).
+
+These are exploratory. With this many looks, that is what chance looks like, and the post does not pick a winner.
+
+```{r}
+#| label: fig-subgroups
+#| echo: false
+#| fig-cap: "League-by-position estimates; almost all overlap zero."
+#| fig-height: 6.2
+
+sg <- res$subgroups
+sg$label <- paste(sg$league, sg$position)
+sg <- sg[order(sg$mean_delta), ]
+sg$label <- factor(sg$label, levels = sg$label)
+sg$col <- c(GK = pal[["gk"]], DF = pal[["df"]], MF = pal[["mf"]],
+            FW = pal[["fw"]])[sg$position]
+sg$text <- ifelse(sg$p_bh < 0.05, "*", "")
+
+f4 <- plot_ly(data = sg, x = ~mean_delta, y = ~label, type = "scatter",
+  mode = "markers", marker = list(color = ~col, size = 7),
+  error_x = list(type = "data", symmetric = FALSE,
+    array = ~(hi95 - mean_delta), arrayminus = ~(mean_delta - lo95),
+    color = "#9aa4b2", thickness = 1, width = 0),
+  hovertemplate = "%{y}: %{x:+.3f}<extra></extra>")
+
+f4 <- layout(f4,
+  margin = list(l = 10, r = 35, t = 30, b = 10), showlegend = FALSE,
+  shapes = list(list(type = "line", yref = "paper", y0 = 0, y1 = 1,
+    x0 = 0, x1 = 0, line = list(color = pal[["ink"]], width = 1, dash = "dot"))),
+  annotations = list(list(xref = "paper", x = 1.01, y = 0.99,
+    xanchor = "left", yanchor = "top", showarrow = FALSE,
+    text = "* BH < 0.05", font = list(size = 10, color = pal[["ink"]]))),
+  xaxis = list(title = "November effect (rating points)",
+    gridcolor = grid, zeroline = FALSE, tickfont = list(size = 11)),
+  yaxis = list(title = "", tickfont = list(size = 10), gridcolor = grid))
+
+config(f4, displayModeBar = FALSE)
+```
+
+*Pattern: one colour per position, and no group separates cleanly from zero.*
+
+### Who disappears in November
+
+A rating can only fall if a player is rated. In this sample `r sprintf("%.1f%%", 100 * res$participation_november)` of player-seasons reach 450 minutes in November, against `r sprintf("%.1f%%", 100 * res$participation_other)` in the average other month (data). November is busier, not emptier: `r sprintf("%.0f", res$november_minutes_mean)` minutes against `r sprintf("%.0f", res$other_minutes_mean)` (data).
+
+So the selection story runs the other way. The players who drop out of November are not hiding a dip; November is a month the regulars play, not one they miss.
+
+```{r}
+#| label: fig-participation
+#| echo: false
+#| fig-cap: "November is busier than the average month for reaching 450 minutes, not emptier."
+#| fig-height: 4.0
+
+pt <- res$participation
+pt$col <- ifelse(pt$month == 11L, pal[["nov"]], pal[["grey"]])
+
+f5 <- plot_ly(data = pt, x = ~month, y = ~share_450, type = "bar",
+  marker = list(color = ~col, line = list(width = 0)),
+  error_y = list(type = "data", symmetric = FALSE,
+    array = ~(hi - share_450), arrayminus = ~(share_450 - lo),
+    color = pal[["ink"]], thickness = 1, width = 3),
+  hovertemplate = "%{x}: %{y:.1%}<extra></extra>")
+
+f5 <- layout(f5,
+  margin = list(l = 10, r = 20, t = 30, b = 10),
+  showlegend = FALSE, bargap = 0.35,
+  annotations = list(list(x = 11, y = pt$hi[pt$month == 11L],
+    yanchor = "bottom", showarrow = FALSE,
+    text = sprintf("November %.1f%%", 100 * pt$share_450[pt$month == 11L]),
+    font = list(size = 12, color = pal[["nov"]]))),
+  xaxis = list(title = "", tickmode = "array", tickvals = 1:12,
+    ticktext = month.abb, tickfont = list(size = 12), gridcolor = grid,
+    zeroline = FALSE),
+  yaxis = list(title = "share of player-seasons reaching 450 minutes",
+    tickformat = ".0%", gridcolor = grid, zeroline = FALSE,
+    tickfont = list(size = 12)))
+
+config(f5, displayModeBar = FALSE)
+```
+
+*Pattern: participation rises through the autumn, peaks in December, and falls away in spring.*
+
+### The verdict
+
+The rule was fixed before the estimate: a meaningful dip is **0.10 rating points** or more. The adjusted 90% interval is `r sprintf("%+.3f", res$adjusted$lo90)` to `r sprintf("%+.3f", res$adjusted$hi90)` (model), which `r if (inside_bound) "lies" else "does not lie"` inside ±0.10. On the pre-stated rule that is **`r verdict_text`**.
+
+Raw and adjusted both sit just above zero, and the three seasons straddle it. If anything the adjusted estimate points the other way: November ratings are `r sprintf("%+.3f", res$adjusted$estimate)` points **`r direction`**, though the 95% interval only just excludes zero. The only negative estimate is the deliberately pessimistic one, and even it stays inside ±0.10.
+
+`r if (res$verdict == "no_meaningful_dip") "A November dip smaller than a tenth of a rating point cannot be ruled out; the data are consistent with one. A dip of the size a pundit means by 'form drops' is not there." else if (res$verdict == "meaningful_dip") "The interval clears the bound on the negative side: the data are consistent with a real November dip. The size, not the existence, is the question." else "The interval is too wide to separate a meaningful dip from none. This is a verdict about power, not about form."`
+
+::: {.callout-note collapse="true"}
+## Where the numbers come from
+
+**The ratings.** FotMob match ratings, one decimal, as published. The provider probe on 20 Premier League 2025-26 matches returned 440 of 440 starters rated, mean 0.98 seconds per match request, no failures. WhoScored loads in a headed browser but its player search returned no scriptable links, so it was not selected. Ratings of 0 — the provider's code for an unrated appearance — are treated as missing, not as a zero.
+
+**The sample.** 25 players per league per position per season, seeded at 20261127, from the provider's season minutes table, restricted to players with at least 450 league minutes. Eight leagues, three seasons, 96 strata: 2,391 player-league rows, 2,378 distinct player-seasons, 1,853 players. Thirteen players who moved between two sampled leagues appear twice and are counted once in the analysis. Six goalkeeper strata fell short of 25 and were taken in full. The draw was written to `data/sample.csv` before the scrape.
+
+**The competitions.** Every club competition in the eight countries, UEFA club competitions, and senior competitive internationals. Friendlies, age-group football and domestic leagues outside the eight are excluded. `data/PROVENANCE.md` records the endpoints and the counts.
+
+**The 450-minute rule.** A month enters only at 450 minutes — five full matches. That selects regular starters and excludes squad players; the 270-minute robustness contrast is in `analysis.R`. The within-player headline needs three other qualifying months; the two-other-month version is also reported there.
+
+**The model.** `lme4::lmer` on `r format(res$n_model_rows, big.mark = ",")` player-match rows: rating on November, position, league, season, home, opponent points per game, minutes and competition type, with `(1 | player_id)`. Standard errors come from the fitted model; matches within a club are not separately clustered, which is a limitation, not a claim.
+
+**The equivalence rule.** Bound 0.10 points, set before the estimate and justified by the measured match-to-match SD of `r sprintf("%.2f", res$rating_sd)`. The 90% interval is the TOST interval; the 95% interval is reported for estimation. "No meaningful dip" means the 90% interval lies wholly inside ±0.10. It does not mean the effect is exactly zero.
+
+**What this post does not do.** It does not test the team link. It does not separate fixture congestion from form beyond the covariates above. It does not pool providers. And it does not claim that a player who is not rated in November is playing badly — the participation analysis shows the opposite.
+
+**The photograph.** Thierry Henry in Paris, July 1998, by Philippe Roos, via Wikimedia Commons, CC BY-SA 2.0. Cropped to head and shoulders and resaved; the licence carries to the crop. No other alteration.
+:::
+
+## The formulas, said twice
+
+::: {.dual}
+::: {.spine}
+$$\bar r_{i,m}=\frac{\sum_{k\in m} r_{ik}\,w_{ik}}{\sum_{k\in m} w_{ik}}$$
+:::
+
+::: {.dub}
+A player's month is his minutes-weighted average rating, where each match counts in proportion to the minutes he played. A 90-minute performance counts three times a 30-minute one.
+:::
+
+::: {.spine}
+$$\Delta_i=\bar r_{i,\mathrm{Nov}}-\bar r_{i,\mathrm{other}}$$
+:::
+
+::: {.dub}
+The headline contrast: the same player's November against his own other months, in the same season. No other player, and no league average, enters it.
+:::
+
+::: {.spine}
+$$r_{ij}=\beta_0+\beta_1\mathrm{Nov}_j+\mathbf{x}_{ij}'\boldsymbol{\gamma}+u_i+\varepsilon_{ij}$$
+:::
+
+::: {.dub}
+The adjusted model. $\beta_1$ is the November effect after position, league, season, home, opponent, minutes and competition are accounted for; $u_i$ is the player's own level.
+:::
+
+::: {.spine}
+$$|\hat\beta_1\pm 1.645\,\mathrm{SE}(\hat\beta_1)|\subset(-0.10,\,0.10)$$
+:::
+
+::: {.dub}
+The equivalence test. If the 90% interval fits inside the bound, the data exclude a dip of the size the claim needs. If it does not, the answer is inconclusive, not proof of a dip.
+:::
+:::
+
+::: {.aside-box .hommie}
+> So the coaches were right?
+
+They may have been warning him about something real in a career, not something visible in three seasons of ratings. The average November is `r sprintf("%+.3f", res$adjusted$estimate)` rating points from the rest of the year (model), and the 90% interval `r if (inside_bound) "rules out" else "does not rule out"` a dip of a tenth of a point. Whatever the coaches saw, it is not in the numbers at the size the story implies. Maybe it was never about the month. Maybe it was about the fixtures.
+:::

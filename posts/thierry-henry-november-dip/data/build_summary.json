@@ -1,0 +1,115 @@
+{
+  "sample_player_seasons": 2378,
+  "sample_distinct_players": 1853,
+  "player_seasons_with_rows": 2281,
+  "player_seasons_missing": [
+    [
+      "1021929",
+      "2023/2024"
+    ],
+    [
+      "104045",
+      "2023/2024"
+    ],
+    [
+      "1074809",
+      "2024/2025"
+    ],
+    [
+      "1082954",
+      "2025/2026"
+    ],
+    [
+      "11319",
+      "2023/2024"
+    ],
+    [
+      "114558",
+      "2023/2024"
+    ],
+    [
+      "1174672",
+      "2023/2024"
+    ],
+    [
+      "1187213",
+      "2023/2024"
+    ],
+    [
+      "1251334",
+      "2023/2024"
+    ],
+    [
+      "1289600",
+      "2023/2024"
+    ],
+    [
+      "130155",
+      "2024/2025"
+    ],
+    [
+      "131408",
+      "2023/2024"
+    ],
+    [
+      "1352964",
+      "2024/2025"
+    ],
+    [
+      "1353701",
+      "2023/2024"
+    ],
+    [
+      "156175",
+      "2024/2025"
+    ],
+    [
+      "1609209",
+      "2024/2025"
+    ],
+    [
+      "163994",
+      "2023/2024"
+    ],
+    [
+      "166019",
+      "2023/2024"
+    ],
+    [
+      "166019",
+      "2024/2025"
+    ],
+    [
+      "166681",
+      "2023/2024"
+    ]
+  ],
+  "missing_history_players": [],
+  "ratings_rows": 72940,
+  "duplicate_player_matches": 0,
+  "bad_rating_values": 0,
+  "bad_minutes_values": 0,
+  "competition_rows": {
+    "cup": 4680,
+    "league": 57268,
+    "international": 7087,
+    "europe": 3905
+  },
+  "leagues": {
+    "Bundesliga": 10571,
+    "Ligue 1": 8541,
+    "First Division A": 8753,
+    "Serie A": 8450,
+    "Liga Portugal": 7998,
+    "LaLiga": 10914,
+    "Eredivisie": 9092,
+    "Premier League": 8621
+  },
+  "player_months": 20493,
+  "player_seasons_with_november_450": 264,
+  "match_date_min": "2023-07-02",
+  "match_date_max": "2026-06-30",
+  "rating_missing_rows": 5131,
+  "zero_ratings_treated_missing": 5156,
+  "opp_known_share": 0.7077
+}

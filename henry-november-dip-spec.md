@@ -14,8 +14,8 @@ Henry's claims." Clarified mid-session: **not simulation-driven**; use the analy
 ## 0. One-line answer
 
 Henry's claim is empirical, so it is checked against observed player ratings, not simulated ones. The post
-draws a **stratified random sample of 2,100 player-seasons** (25 per position per league per season) from
-**seven leagues and three completed seasons**, compares each player's **November ratings with his own
+draws a **stratified random sample of 2,400 player-seasons** (25 per position per league per season) from
+**eight leagues and three completed seasons**, compares each player's **November ratings with his own
 other months**, and reports the November effect raw and adjusted, with a **pre-stated equivalence bound**
 so that "no meaningful dip" is a possible finding rather than a failed test.
 
@@ -65,7 +65,7 @@ Three consequences, each of which the post states:
 | Simulation or real data | **Real data.** The spoon post is the wrong template; the Nigeria post is the right one |
 | Unit | **Player ratings**, scraped, stratified by position and league (round 1) |
 | Competitions | **All club competitions plus competitive internationals** (round 2) |
-| Leagues | **Top five + three smaller:** England, Spain, Italy, Germany, France, Netherlands, Portugal (round 2) |
+| Leagues | **Top five + three smaller:** England, Spain, Italy, Germany, France, Netherlands, Portugal, Belgium (round 2) |
 | Seasons | **2023-24, 2024-25, 2025-26** — the latest three completed (round 3) |
 | Rating source | **Probe WhoScored and FotMob, then pick one** (round 3); single provider, no pooling |
 | Minimum monthly exposure | **450 minutes in the month** (round 3) |
@@ -152,11 +152,14 @@ coverage bar silently.
 **Frame per league-season:** every player in the provider's season table with **≥450 minutes in that
 season**, with position and club.
 
-**Strata:** league (7) × position (4: GK, DF, MF, FW) × season (3) = 84 strata.
+**Strata:** league (8) × position (4: GK, DF, MF, FW) × season (3) = 96 strata.
 
 **Draw:** **25 players per stratum, without replacement**, seeded at `20261127`. If a stratum has fewer
-than 25 eligible players, take all and record the shortfall. Expected analytic size **2,100 player-seasons**
-(84 × 25); expect ~1,400–1,700 distinct players, since a player can be drawn in more than one season.
+than 25 eligible players, take all and record the shortfall. Expected analytic size **2,400 player-seasons**
+(96 × 25); expect ~1,600–1,900 distinct players, since a player can be drawn in more than one season.
+
+League ids must be resolved from the provider at build time. On FotMob the eight league pages are id 47
+(ENG), 87 (ESP), 55 (ITA), 54 (GER), 53 (FRA), 57 (NED), 61 (POR), 40 (BEL); verified 2026-11-27.
 
 **Why sample at all when the scrape may cover the whole league:** the 25-per-stratum allocation is a
 **balanced design**, not a cost shortcut. It stops the big leagues and the midfielders from dominating the
@@ -426,7 +429,7 @@ posts/thierry-henry-november-dip/
   `engine` chip reads `R` correctly.
 - The scrape runs against `E:\Miniconda3\python.exe` (3.13.9) on this machine; `ds-general` is the
   registered kernel but the post does not need it. Do **not** install packages into the project folder.
-- `data/ratings.csv` is expected in the low single-digit MB for 2,100 player-seasons. If it exceeds
+- `data/ratings.csv` is expected in the low single-digit MB for 2,400 player-seasons. If it exceeds
   ~10 MB, gzip it and keep the loader explicit; do not silently commit a 50 MB file.
 - `_freeze/` refreshed after rendering, committed. A plain `quarto render` on the post thereafter replays.
 - **Do not publish** in this task.
@@ -436,7 +439,7 @@ posts/thierry-henry-november-dip/
 ## 10. Acceptance criteria
 
 - [ ] Provider probe run and recorded; chosen provider has ≥95% starter coverage on the probe season.
-- [ ] Sampling reproducible from the seed; stratum counts sum to 2,100, shortfalls listed.
+- [ ] Sampling reproducible from the seed; stratum counts sum to 2,400, shortfalls listed.
 - [ ] `ratings.csv` and `player_month.csv` regenerate from the committed scripts against the cached
       provider data; every number in the post comes from `analysis.R`, none typed.
 - [ ] Main within-player estimate with 95% interval, raw and adjusted, in rating points.
