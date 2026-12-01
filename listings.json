@@ -2,20 +2,22 @@
   {
     "listing": "/stats.html",
     "items": [
+      "/posts/thierry-henry-november-dip/index.html",
       "/posts/nigeria-violence-2015-2025/index.html"
-    ]
-  },
-  {
-    "listing": "/books.html",
-    "items": [
-      "/posts/standard-error-plainly/index.html"
     ]
   },
   {
     "listing": "/blog.html",
     "items": [
+      "/posts/thierry-henry-november-dip/index.html",
       "/posts/nigeria-violence-2015-2025/index.html",
       "/posts/how-big-should-the-spoon-be/index.html",
+      "/posts/standard-error-plainly/index.html"
+    ]
+  },
+  {
+    "listing": "/books.html",
+    "items": [
       "/posts/standard-error-plainly/index.html"
     ]
   },
