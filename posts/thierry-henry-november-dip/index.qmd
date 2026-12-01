@@ -153,7 +153,10 @@ width <- diff(br$breaks)[1]
 mean_d <- mean(wp$delta)
 inside <- mean(abs(wp$delta) < res$bound)
 
-f2 <- plot_ly(x = mid, y = br$counts, type = "bar", width = width,
+# `width` must go to the bar trace, not to plot_ly(), where it would size the
+# widget: a 0.1-unit bin width became a 2.5-million-pixel-tall widget.
+f2 <- plot_ly()
+f2 <- add_bars(f2, x = mid, y = br$counts, width = width,
   marker = list(color = pal[["grey"]], line = list(width = 0)),
   hovertemplate = "%{x:+.2f}: %{y} player-seasons<extra></extra>")
 f2 <- layout(f2,
