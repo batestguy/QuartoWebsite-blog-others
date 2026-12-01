@@ -62,6 +62,47 @@ The ratings are FotMob's, for every club competition plus competitive senior int
 
 Every number is tagged: **(data)** counted in the file, **(model)** fitted, **(proof)** arithmetic.
 
+### The records, unedited
+
+Everything below is computed from two committed files. `data/ratings.csv` holds one row per player-match, and its first six rows print exactly as they sit in the file (data):
+
+```{r}
+#| label: data-ratings-head
+#| code-fold: false
+
+raw <- read.csv("data/ratings.csv", stringsAsFactors = FALSE)
+knitr::kable(
+  head(raw[, c("player_name", "sampled_league", "season", "match_date",
+               "competition", "competition_type", "opponent", "minutes", "rating")],
+       6),
+  digits = 2
+)
+```
+
+Six consecutive rows, six different kinds of match: a cup tie, league games, a World Cup qualifier. There is no `november` column. The month is read off `match_date` when the model is fitted, so a match cannot be tagged November in one file and December in another.
+
+Those six rows are a head of `r format(nrow(raw), big.mark = ",")` rows from `r format(length(unique(raw$player_id)), big.mark = ",")` players — 73 of the 1,853 drawn have no rated match at all. The files themselves are linked here rather than pasted into the page — [`ratings.csv`](https://github.com/batestguy/QuartoWebsite-blog-others/raw/main/posts/thierry-henry-november-dip/data/ratings.csv) (10.7 MB), [`player_month.csv`](https://github.com/batestguy/QuartoWebsite-blog-others/raw/main/posts/thierry-henry-november-dip/data/player_month.csv) (2.2 MB), [`within_player.csv`](https://github.com/batestguy/QuartoWebsite-blog-others/raw/main/posts/thierry-henry-november-dip/data/within_player.csv) (13 KB) — the same files the figures were drawn from. Nothing is behind a form.
+
+`data/player_month.csv` collapses those rows to one per player-month, and that file is where the 450-minute rule bites. The draw that produced either file is `scripts/sample.py`, seeded at 20261127 and written to `data/sample.csv` before a single rating was fetched — 25 players per league, season and position, from a frame of 9,098 eligible player-seasons:
+
+```python
+def seeded_sample(frame: list[dict], n: int, seed: int) -> list[dict]:
+    """n per (league, season, position), without replacement."""
+    rng = random.Random(seed)
+    groups: dict[tuple, list[dict]] = {}
+    for row in frame:
+        groups.setdefault((row["league"], row["season"], row["position"]), []).append(row)
+    out = []
+    for key in sorted(groups):
+        players = sorted(groups[key], key=lambda r: r["player_id"])
+        out.extend(rng.sample(players, min(n, len(players))))
+    return out
+```
+
+Sorting the players by id before sampling means the draw depends on the seed and the frame, not on the order a network request returned them in. Re-running that function reproduces `data/sample.csv` exactly.
+
+The rest of the pipeline is `scripts/probe_fotmob.py`, `build_frame.py`, `scrape.py` and `build_ratings.py`, and the analysis is [`analysis.R`](https://github.com/batestguy/QuartoWebsite-blog-others/blob/main/posts/thierry-henry-november-dip/analysis.R). The chunks that draw the figures fold away under *Show the analysis*; the ones left open below are the ones that turn rows into the numbers under discussion. Every chunk carries a copy button.
+
 ```{r}
 #| label: setup
 #| message: false
@@ -138,6 +179,39 @@ config(f1, displayModeBar = FALSE)
 
 The headline contrast is within the player-season: November's minutes-weighted average minus the same player's average across his other qualifying months (proof). It covers `r res$main$n` player-seasons, and the mean difference is `r sprintf("%+.3f", res$main$mean)` rating points, 95% interval `r sprintf("%+.3f", res$main$lo)` to `r sprintf("%+.3f", res$main$hi)` (model).
 
+One row of `data/within_player.csv` is one player-season, and the arithmetic behind it is short enough to check by hand. Bruno Fernandes in 2023-24, a fair example because it is not a flattering one (data):
+
+```{r}
+#| label: data-worked-example
+#| code-fold: false
+
+pm <- read.csv("data/player_month.csv", stringsAsFactors = FALSE)
+bf <- subset(pm, player_name == "Bruno Fernandes" & season == "2023/2024")
+bf <- bf[order(bf$month), ]
+knitr::kable(
+  data.frame(month = month.abb[bf$month], appearances = bf$appearances,
+             minutes = bf$minutes, minutes_rated = bf$minutes_rated,
+             weighted_rating = round(bf$weighted_rating, 3),
+             meets_450 = bf$meets_450),
+  row.names = FALSE
+)
+# meets_450 reads back as text ("True"/"False"), not as a logical.
+bf_other <- bf[tolower(bf$meets_450) == "true" & bf$month != 11L, ]
+bf_nov <- bf$weighted_rating[bf$month == 11L]
+bf_other_mean <- weighted.mean(bf_other$weighted_rating, bf_other$minutes_rated)
+```
+
+Only the `TRUE` months enter. November is `r sprintf("%.3f", bf_nov)`; the other five, weighted by minutes rated, average `r sprintf("%.3f", bf_other_mean)`, so his delta is `r sprintf("%+.3f", bf_nov - bf_other_mean)` — the same number `data/within_player.csv` carries. November was one of his better months. His bad one is December, at `r sprintf("%.3f", bf$weighted_rating[bf$month == 12L])`, and the rule throws it out because it is not the month under test. The histogram is `r res$main$n` repetitions of this sum, and the point of it is how many of them land near zero.
+
+The chunk in `analysis.R` that does it for every player-season is the same three lines:
+
+```r
+nov <- .x %>% filter(month == 11L)
+oth <- .x %>% filter(month != 11L)
+if (nrow(nov) != 1L || nrow(oth) < 3L) return(tibble())
+delta = nov$weighted_rating - weighted.mean(oth$weighted_rating, oth$minutes_rated)
+```
+
 That interval is wide because the player is the only comparison. The adjusted model below uses every match and tightens it.
 
 ```{r}
@@ -186,7 +260,37 @@ config(f2, displayModeBar = FALSE)
 
 ### The model, and what moves the answer
 
-The adjusted model regresses the match rating on a November indicator, position, league, season, home advantage, opponent strength, minutes and competition type, with a random intercept per player (model). The raw model is the same contrast with no adjustment.
+The adjusted model regresses the match rating on a November indicator, position, league, season, home advantage, opponent strength, minutes and competition type, with a random intercept per player (model). The raw model is the same contrast with no adjustment. Both fits are these two calls, verbatim:
+
+```r
+m_raw <- lmer(rating ~ november + (1 | player_id), data = ratings, REML = TRUE)
+
+m_adj <- lmer(
+  rating ~ november + position + league + season + home +
+    opp_ppg + minutes + competition_type + (1 | player_id),
+  data = ratings, REML = TRUE
+)
+```
+
+The table is the November row on the `r format(res$n_model_rows, big.mark = ",")` match rows, from `fixef()` and `vcov()` of each fit (model):
+
+```{r}
+#| label: tbl-model-coefs
+#| code-fold: false
+
+knitr::kable(
+  data.frame(
+    model = c("Raw", "Adjusted"),
+    estimate = c(res$raw$estimate, res$adjusted$estimate),
+    se = c(res$raw$se, res$adjusted$se),
+    ci95 = sprintf("%+.3f to %+.3f", c(res$raw$lo95, res$adjusted$lo95),
+                   c(res$raw$hi95, res$adjusted$hi95)),
+    ci90 = sprintf("%+.3f to %+.3f", c(res$raw$lo90, res$adjusted$lo90),
+                   c(res$raw$hi90, res$adjusted$hi90))
+  ),
+  digits = 4, row.names = FALSE
+)
+```
 
 Raw: `r sprintf("%+.3f", res$raw$estimate)` points, 95% interval `r sprintf("%+.3f", res$raw$lo95)` to `r sprintf("%+.3f", res$raw$hi95)` (model). Adjusted: `r sprintf("%+.3f", res$adjusted$estimate)`, `r sprintf("%+.3f", res$adjusted$lo95)` to `r sprintf("%+.3f", res$adjusted$hi95)` (model). Adjustment moves the estimate by `r sprintf("%+.3f", res$adjusted$estimate - res$raw$estimate)` points — small enough that the schedule is not doing the work.
 
@@ -341,6 +445,8 @@ Raw and adjusted both sit just above zero, and the three seasons straddle it. If
 **The 450-minute rule.** A month enters only at 450 minutes — five full matches. That selects regular starters and excludes squad players; the 270-minute robustness contrast is in `analysis.R`. The within-player headline needs three other qualifying months; the two-other-month version is also reported there.
 
 **The model.** `lme4::lmer` on `r format(res$n_model_rows, big.mark = ",")` player-match rows: rating on November, position, league, season, home, opponent points per game, minutes and competition type, with `(1 | player_id)`. Standard errors come from the fitted model; matches within a club are not separately clustered, which is a limitation, not a claim.
+
+**The files.** [`data/`](https://github.com/batestguy/QuartoWebsite-blog-others/tree/main/posts/thierry-henry-november-dip/data) holds `ratings.csv`, `player_month.csv`, `within_player.csv` and `results.json`; [`scripts/`](https://github.com/batestguy/QuartoWebsite-blog-others/tree/main/posts/thierry-henry-november-dip/scripts) holds the six that built them; `analysis.R` reads the first two and writes `results.json` and `within_player.csv`. Every number here is a cell of one of those files or a figure drawn from one. Counts, endpoints and licence are in [`data/PROVENANCE.md`](https://github.com/batestguy/QuartoWebsite-blog-others/blob/main/posts/thierry-henry-november-dip/data/PROVENANCE.md). `cache/fits.rds` and the HTTP cache are gitignored — scratch, not evidence.
 
 **The equivalence rule.** Bound 0.10 points, set before the estimate and justified by the measured match-to-match SD of `r sprintf("%.2f", res$rating_sd)`. The 90% interval is the TOST interval; the 95% interval is reported for estimation. "No meaningful dip" means the 90% interval lies wholly inside ±0.10. It does not mean the effect is exactly zero.
 
