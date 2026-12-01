@@ -54,6 +54,32 @@ pal <- c(worse = "#0f766e", flat = "#6b7280", deaths = "#b45309",
 grid <- "#d7dce1"
 ```
 
+### The records, unedited
+
+Everything below is computed from one committed file. `data/acled_clean_lga_month.csv` holds one row per state, LGA, year and month, and its first six rows print exactly as they sit in the file (data):
+
+```{r}
+#| label: data-acled-head
+#| code-fold: false
+
+recs <- read.csv("data/acled_clean_lga_month.csv", stringsAsFactors = FALSE)
+knitr::kable(head(recs, 6), row.names = FALSE)
+```
+
+Six consecutive rows, five of them empty. Enugu's Aninri records nothing in January 2015, and neither do the three after it; Lagos Island records one event and no deaths, which is an event that killed nobody and still counts as one. `pv_` is all political violence, `ct_` is the civilian-targeting subset and is contained in it on every row. There is no date column, no actor column and no coordinates: the finest grain in the file is the LGA-month, and that is why everything below is a count model on that panel rather than a line through national totals.
+
+Those six rows are a head of `r format(nrow(recs), big.mark = ",")` rows. The file is linked here rather than pasted into the page — [`acled_clean_lga_month.csv`](https://github.com/batestguy/QuartoWebsite-blog-others/raw/main/posts/nigeria-violence-2015-2025/data/acled_clean_lga_month.csv) (3.7 MB), the same file every figure was drawn from. [`data/PROVENANCE.md`](https://github.com/batestguy/QuartoWebsite-blog-others/blob/main/posts/nigeria-violence-2015-2025/data/PROVENANCE.md) records the Kaggle source, the filter and the checks; [`analysis.R`](https://github.com/batestguy/QuartoWebsite-blog-others/blob/main/posts/nigeria-violence-2015-2025/analysis.R) is every number in this post. Nothing is behind a form.
+
+The model's grain is not the LGA-month but the state-month, and getting from one to the other is two lines:
+
+```r
+sm <- aggregate(cbind(pv_events, pv_fatalities) ~ state + year + m,
+                data = fit_dat, FUN = sum)
+sm$t <- sm$year + (sm$m - 0.5) / 12
+```
+
+`fit_dat` is the same file with 2026 dropped. Summing to the state makes a month's count the state's whole month, and `t` puts the middle of each month on the year axis, so twelve months make exactly one unit of time. That is `r format(nrow(sm), big.mark = ",")` state-months: `r length(unique(sm$state))` states across 132 months.
+
 ## The analysis
 
 ### Thirty-seven speeds, one direction
@@ -61,6 +87,36 @@ grid <- "#d7dce1"
 The national rate is the middle of a wide spread. State trends run from +1.5 to +59.8 per cent a year (model), a standard deviation of 14.5 points (model). Thirty-three states are worse than flat. Four are flat, and none improves (model).
 
 Sokoto leads at +59.8 per cent (model). Its toll in eleven years is 2,372 deaths (data). Borno's is 35,355 (data).
+
+The fit is one call, and each state's line is the national slope plus that state's conditional mode:
+
+```r
+fit <- glmmTMB(
+  pv_events ~ t + (1 + t | state),
+  family = nbinom2, data = sm
+)
+re    <- ranef(fit, condVar = TRUE)$cond$state
+slope <- fixef(fit)$cond[["t"]] + re$t
+pct   <- 100 * (exp(slope) - 1)
+```
+
+The paragraph above is eight rows of one table: the three fastest, Borno, and the four whose interval crosses zero (model; the tolls are counted in the file, data).
+
+```{r}
+#| label: tbl-trend-extremes
+#| code-fold: false
+
+tr_sel <- rbind(
+  head(trend[order(-trend$pct), ], 3),
+  trend[trend$state == "Borno", ],
+  trend[!trend$worse, ]
+)
+tr_sel <- tr_sel[order(-tr_sel$pct), c("state", "pct", "low", "high", "deaths15_25")]
+knitr::kable(tr_sel, digits = 1, row.names = FALSE,
+  col.names = c("state", "pct", "low", "high", "deaths 2015-25"))
+```
+
+Borno's interval starts at +3.5, so it counts as worse despite sitting fifth from the bottom. Adamawa, Bayelsa, Cross River and Gombe are the four that cross zero, and those are the four the paragraph above calls flat.
 
 ```{r}
 #| label: fig-trend
@@ -156,9 +212,34 @@ config(fig2, displayModeBar = FALSE)
 
 The top twelve state-months by deaths, 2019 to 2025, are overwhelmingly one state: ten are Borno, and they hold 84 per cent of those deaths (data).
 
-The exception is the point of the chart. Niger, March 2022: 491 deaths from 28 events (data), 17.5 per event, against Borno's 5 to 12. One LGA, Mariga, took 302 of them in five events (data).
+The exceptions are two Niger months, and the bigger of them is the point of the chart. Niger, March 2022: 491 deaths from 28 events (data), 17.5 per event, against Borno's 5 to 12. One LGA, Mariga, took 302 of them in five events (data).
 
 Across states, events and deaths rank together at 0.86 (data). Events and deaths per event rank at 0.39 (data). Busy and lethal are not the same list.
+
+The window and the ranking are three lines, and the table is the twelve rows they pick:
+
+```r
+recent <- raw[raw$year >= 2019 & raw$year <= 2025, ]
+mon <- aggregate(cbind(pv_events, pv_fatalities) ~ state + year + m,
+                 data = recent, FUN = sum)
+top12 <- head(mon[order(-mon$pv_fatalities), ], 12)
+```
+
+```{r}
+#| label: tbl-top12
+#| code-fold: false
+
+tm_sel <- data.frame(
+  label = top12$label,
+  events = top12$pv_events,
+  deaths = top12$pv_fatalities,
+  per_event = round(top12$pv_fatalities / top12$pv_events, 1)
+)
+knitr::kable(tm_sel, row.names = FALSE,
+  col.names = c("state-month", "events", "deaths", "deaths per event"))
+```
+
+Ten of the twelve are Borno, and the two Niger months are the exceptions. The bottom of the table is 364 deaths in a month of 30 events — 12.1 per event, against Borno's Oct 2025 at 7.9.
 
 ```{r}
 #| label: fig-months
