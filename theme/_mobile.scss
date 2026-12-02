@@ -1,0 +1,258 @@
+// Phone layout — imported by BOTH themes' scss:rules, after every other
+// partial, because these rules deliberately override shared layout at small
+// widths and must win ties by source order.
+//
+// Everything in this file is inside a max-width query, so desktop output is
+// unchanged. That is the point of keeping it separate: a mobile fix should be
+// reviewable in one place instead of scattered through the two themes.
+//
+// Breakpoints are Bootstrap's own: 767.98px (`md`, where Quarto stacks listing
+// cards) and 575.98px (`sm`, where the navbar is collapsed and the viewport is
+// genuinely a phone). Measure at 390x844 in device emulation, not by resizing a
+// Chrome window — Chrome will not go below ~500px and silently lies about it.
+
+// ── Navbar ───────────────────────────────────────────────────────────────────
+// The wordmark does not fit beside the theme toggle and search button at 390px:
+// measured, the title needs 272px and has 199px, so Bootstrap ellipsised it to
+// "Thoughts by You...". The name must stay exactly as written (CLAUDE.md), so
+// the mark is dropped and the type reduced instead of the words being cut.
+// At 0.9rem the title needs ~183px and has 186px even at 360px wide.
+@media (max-width: 575.98px) {
+  .navbar-brand::before {
+    display: none;
+  }
+
+  // 0.86rem rather than 0.9rem: at 360px the title needs 175px and the row has
+  // ~182px once the gutter below is tightened. 0.9rem truncated by two glyphs
+  // on exactly the viewport the check is run at.
+  .navbar-brand {
+    font-size: 0.86rem;
+  }
+
+  // Safety margin for the narrowest phones in use. The default 1rem gutter each
+  // side is furniture at this width.
+  .navbar-container {
+    padding-left: 0.55rem;
+    padding-right: 0.55rem;
+  }
+}
+
+// ── Title block ──────────────────────────────────────────────────────────────
+// Quarto floats the code-tools button in the title row. At phone width it takes
+// ~80px from a 339px column, so every post title wraps earlier than it needs to
+// and the button crowds the first line. The per-chunk fold controls and
+// "Show All Code" remain reachable from the page itself; a page-level source
+// viewer is not a phone task.
+@media (max-width: 575.98px) {
+  .code-tools-button {
+    display: none;
+  }
+
+  // Region-scoped, not a site-wide type change for its own sake: the same size
+  // the About page already uses on a phone. max-width is released because 30ch
+  // at 1.7rem is wider than the column and only adds a ragged right edge.
+  h1.title {
+    font-size: 1.7rem;
+    max-width: none;
+  }
+}
+
+// The subtitle/description is flush against the h1 — Quarto gives both zero
+// margin — which reads as one block of text on a phone.
+@media (max-width: 767.98px) {
+  .quarto-title .description {
+    margin-top: 0.55rem;
+  }
+}
+
+// ── The metadata band ────────────────────────────────────────────────────────
+// The drawn dot separators are correct on one line and wrong the moment the
+// band wraps: each wrapped item starts with a leading "·" ("· output frozen").
+// On a phone the band always wraps, so the dots are removed and the gap does
+// the separating instead.
+@media (max-width: 767.98px) {
+  header#title-block-header.quarto-title-block.default .quarto-title-meta {
+    column-gap: 0.85rem;
+    row-gap: 0.3rem;
+    margin-top: 1rem;
+    margin-bottom: 1.35rem;
+  }
+
+  header#title-block-header .quarto-title-meta > div + div::before {
+    display: none;
+  }
+}
+
+// ── Listing pages ────────────────────────────────────────────────────────────
+// Two problems, both specific to the stacked card layout Quarto uses below `md`:
+//
+//   1. The thumbnail is `width: 100%` with no height, so a portrait post image
+//      becomes a full screen of photograph. The standard-error card measured
+//      339x542. Give every thumbnail the same cropped height so cards scan as a
+//      list instead of as a slideshow.
+//   2. Once stacked, the thumbnail is ordered after the body and metadata, so
+//      the card ends with an image and the title sits mid-card. Moving it first
+//      makes the card read image → title → claim → date.
+//
+// object-fit: cover, not contain: letterboxing a chart inside a card leaves
+// two empty bands whose colour has to be chosen per theme.
+@media (max-width: 767.98px) {
+  .quarto-listing .quarto-post {
+    gap: 0.85rem;
+    margin-bottom: 1.4rem;
+    padding-bottom: 1.2rem;
+    border-bottom-color: var(--rule);
+  }
+
+  .quarto-listing .quarto-post .thumbnail {
+    order: 0;
+  }
+
+  .quarto-listing .quarto-post .thumbnail img {
+    height: 10.5rem;
+    margin-top: 0;
+    border-radius: 4px;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .quarto-listing .quarto-post .body h3.listing-title {
+    font-size: 1.3rem;
+    line-height: 1.25;
+    margin-bottom: 0.35rem;
+  }
+
+  // Two 35px controls side by side in a 339px column leave "Order By" and the
+  // filter input with ~160px each. Stacking gives one full-width row each,
+  // which is also the minimum comfortable touch target.
+  .quarto-listing .listing-actions-group {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .quarto-listing .listing-actions-group .quarto-listing-sort,
+  .quarto-listing .listing-actions-group .quarto-listing-filter {
+    width: 100%;
+    margin-right: 0;
+    margin-left: 0;
+    margin-bottom: 0;
+  }
+}
+
+// ── The .transition table on a phone ─────────────────────────────────────────
+// The desktop table is three columns — R, the line as the book writes it, and
+// the English — and the row is the unit because the device is a claim that all
+// three are the same statement. Horizontally scrolling it (the previous
+// treatment) preserved the markup but not the claim: at 390px the English
+// column was entirely off-screen, the maths was clipped mid-formula, and every
+// row had a large empty band from the tallest cell.
+//
+// So below `md` each row becomes a labelled stack: CODE, MATHS, IN ENGLISH,
+// one after another, still in that order. The labels are generated content, not
+// new markup — the posts keep writing an ordinary table.
+@media (max-width: 767.98px) {
+  .transition {
+    overflow-x: visible;
+
+    table {
+      display: block;
+      width: 100%;
+      min-width: 0;
+      font-size: 0.9rem;
+    }
+
+    // Visually hidden rather than removed: the header cells carry the same
+    // labels as the generated ones, so a screen reader still gets a real table
+    // header even though the stacked visual repeats the wording.
+    table thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    // NOTE: every selector below is prefixed with `table` on purpose. The
+    // desktop rules are `.transition table td:nth-child(n)` — (0,2,2) — and a
+    // shortened `.transition td:nth-child(n)` is (0,2,1), which LOSES and
+    // leaves the 38/27/35% column widths in force while the cells are already
+    // display: block. The symptom is cells that stack but stay column-width, so
+    // English wraps in a narrow strip: exactly what the first version of this
+    // block did.
+    table tbody,
+    table tr,
+    table td {
+      display: block;
+      width: auto;
+    }
+
+    table tr {
+      padding: 0.9rem 0 0.75rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    table td:nth-child(1),
+    table td:nth-child(2),
+    table td:nth-child(3) {
+      width: auto;
+      padding: 0.1rem 0;
+      border-bottom: 0;
+      text-align: left;
+      font-size: inherit;
+    }
+
+    table td:nth-child(1) {
+      font-family: $font-mono;
+      font-size: 0.78rem;
+    }
+
+    table td:nth-child(2) {
+      font-size: 0.95rem;
+    }
+
+    table td:nth-child(3) {
+      font-family: $font-serif;
+    }
+
+    table td + td {
+      margin-top: 0.55rem;
+    }
+
+    // Each column gets its own label, in the order the book post reads them.
+    @each $i, $label in (1: "Code", 2: "Maths", 3: "In English") {
+      table td:nth-child(#{$i})::before {
+        content: "#{$label}";
+        display: block;
+        margin-bottom: 0.2rem;
+        font-family: $font-mono;
+        font-size: 0.62rem;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+    }
+
+    // A display formula wider than the phone gets its own scroll box, the same
+    // treatment .dual already gives maths (see _post-components.scss). Without
+    // this it was clipped at the content edge with no way to read the rest.
+    mjx-container[display="true"],
+    .math.display {
+      max-width: 100%;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+  }
+}
+
+// ── About page ───────────────────────────────────────────────────────────────
+// The in-page section nav is 11.5px at the stock size, which is small for the
+// one control a reader uses to skip around a very long page.
+@media (max-width: 991.98px) {
+  .layer-nav {
+    font-size: 0.72rem;
+  }
+}

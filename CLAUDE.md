@@ -158,6 +158,7 @@ in a shared partial, for the same reason the accent rules do — the two must no
 | `_tokens.scss` | `scss:defaults` of both | font stacks, type scale, `$measure` |
 | `_identity.scss` | `scss:rules` of both | every layout and type rule |
 | `_category-accents.scss` | `scss:rules` of both | per-category colour plumbing |
+| `_mobile.scss` | `scss:rules` of both, last | phone-only overrides, all inside max-width queries |
 
 `_identity.scss` never writes a colour literal. It consumes `--rule`, `--muted` and `--surface`, which
 each theme defines for its own background. A hex in that file is a bug in one of the two themes by
