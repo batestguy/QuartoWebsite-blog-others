@@ -8,6 +8,30 @@ _site/
 # output of a render, same as _site/ — regenerate it rather than commit it.
 _verify/
 
+# ── video/ is built locally, not published. ──────────────────────────────────
+# The source media are third-party copyrighted files sitting at the repo root:
+# 35 seconds of CBS Sports footage and a commercial track. This repo is PUBLIC,
+# so they stay untracked, and so does anything derived from them — the finished
+# mp4 and the ffmpeg segment cache. What IS committed is the material under our
+# own copyright: build_frames.py, assemble.py, the rendered frames, the caption
+# sheet and the page capture the splitscreen is cropped from.
+# Named rather than `*.mp4` / `*.mp3`: a post may legitimately ship a clip, and a
+# blanket rule would drop it silently.
+/Thierry recalls being warned*.mp4
+/Blaqbonez- I Love This*.mp3
+video/*.mp4
+video/work/
+
+# Frame-renderer scratch: contact sheets and probe frames from measuring the
+# capture. Regenerate with build_frames.py / a fresh capture rather than commit.
+video/assets/chk_*.png
+video/assets/grid_*.png
+video/assets/preview_*.png
+video/assets/contact.png
+video/assets/post-full.png
+video/assets/post-2x.png
+video/assets/post-crop.png
+
 # NOTE: _freeze/ is deliberately NOT ignored. It is the committed execution
 # cache that keeps published posts reproducible.
 # See CLAUDE.md § The three rules that matter, rule 1.
