@@ -87,42 +87,37 @@ SLIDES = [
         "THE CLAIM",
         "So what did Henry mean exactly?",
         "Henry remembers his national-team coaches warning him about a dip in November. "
-        "That is a memory of a warning, not a number he published. To check it we first "
-        "have to write it down as one sentence a dataset can answer \u2014 and there are "
-        "three ways to read it.",
+        "There are three ways to read it.",
     ),
     (
         "READING ONE",
         "Everyone plays worse in November.",
-        "The month is simply a bad one for footballers, and it is bad for all of them. On "
-        "this reading you can name any player at all and his November should sit below his "
-        "other months. Nobody is exempt.",
+        "The month is simply a bad one for footballers, and it is bad for all of them. So "
+        "you can name any player at all and his November should sit below his other "
+        "months.",
     ),
     (
         "READING TWO",
         "The players at big clubs fade.",
         "This is the version people usually mean. The best clubs play midweek in Europe, "
         "then again at the weekend, and the international break takes the rest. The legs "
-        "go first and the ratings follow. If that is the story, the dip should show at "
-        "those clubs and hardly anywhere else.",
+        "go and the ratings follow.",
     ),
     (
         "READING THREE",
         "A player plays worse than he does himself.",
         "Take one player and compare his November with the same player's other months "
-        "that season. His own level, his club and his league drop out of the comparison, "
-        "because they are the same on both sides. Only the month is left to explain the "
-        "gap.",
+        "that season. His own level, his club and his league drop out of the comparison.",
     ),
     (
         "THE CHOICE",
         "Reading three is the one we tested.",
-        "Reading three is the one a dataset can answer without the answer baked in. "
-        "Reading one keeps the player's own level in the mix: a winger playing in November "
-        "in place of a striker moves the average with nobody's form changing. Reading two "
-        "needs the club, and form helps decide the club, so it explains itself. So the "
-        "test makes each player his own control \u2014 then adds opponent, minutes, "
-        "competition and season on top, and the number barely moves.",
+        "Reading one is about the month and about everyone, so the average moves whenever "
+        "the lineup changes \u2014 a winger starting for a rested striker looks like a drop "
+        "in form. Reading two picks players by their club, and form is part of how a club "
+        "gets picked, so half the answer is already in the question. Reading three compares "
+        "a player with himself, so his level, club and position are the same on both sides, "
+        "and only the month can explain a gap.",
     ),
 ]
 
@@ -169,72 +164,74 @@ CARDS = [
     (
         "THE DATA",
         "72,940 rated matches",
-        "One row per player-match: date, competition, opponent, minutes, rating. No "
-        "November column \u2014 the month is read off the date when the model is fitted, so "
-        "a match cannot be November in one file and December in another.",
+        "One row per player-match: date, competition, opponent, minutes, rating. The "
+        "month is never stored on its own \u2014 it is read off the date, so it cannot "
+        "contradict itself. The first six rows are on the right.",
         "data/ratings.csv \u00b7 first six rows",
         (96, 1965, 628, 2425),
     ),
     (
         "THE MONTH CURVE",
         "November is an ordinary month",
-        "Indexed to each player's own year, November sits +0.026 rating points from his "
-        "average, interval \u22120.009 to +0.061. August is the high at +0.053; April is the "
-        "low at \u22120.053. November is neither.",
+        "Give every player-season a zero at his own average, and November sits 0.026 "
+        "points above it. The plausible range runs from \u22120.009 to +0.061, and that "
+        "includes zero. August is the best month and April the worst. November is neither.",
         "index.qmd \u00b7 Figure 1",
         (96, 3712, 628, 4000),
     ),
     (
         "EACH PLAYER AGAINST HIMSELF",
         "The bell is centred on zero",
-        "November minus the same player's other months: +0.039 points, 95% interval "
-        "\u22120.030 to +0.108, across 147 player-seasons. That interval is wide because the "
-        "player is the only control. The model uses every match.",
+        "147 player-seasons, each one November against that same player's other months. "
+        "The average gap is +0.039 points and the plausible range runs from \u22120.030 to "
+        "+0.108. Wide, because a player compared with himself is the only control here.",
         "index.qmd \u00b7 Figure 2",
         (96, 5612, 628, 5992),
     ),
     (
         "THE MODEL",
         "The schedule is not doing the work",
-        "Add opponent strength, minutes, competition type, home advantage, position, league "
-        "and season, with a random intercept per player: +0.017 points. Adjustment moves "
-        "the estimate by 0.012, so the fixtures explain almost none of it.",
+        "Now compare like with like: same opponent strength, same minutes, same "
+        "competition, same home or away, same position, league and season. November is "
+        "still +0.017. All of that matching moved the number by 0.012 \u2014 the fixtures "
+        "were never doing the work.",
         "index.qmd \u00b7 Table 1",
         (96, 6780, 628, 6900),
     ),
     (
         "THE PESSIMISTIC BOUND",
         "Even the worst case stays inside \u00b10.10",
-        "Count every player short of 450 November minutes as though he had scored his own "
-        "tenth percentile and the estimate falls to \u22120.070, interval \u22120.087 to "
-        "\u22120.054. That is the cost of the players who disappear.",
+        "Now the unfair version. Treat every player short of 450 November minutes as though "
+        "he had played his own worst tenth of matches. The estimate falls to \u22120.070, "
+        "range \u22120.087 to \u22120.054. Even then it stays inside \u00b10.10.",
         "index.qmd \u00b7 Figure 3",
         (96, 7148, 628, 7548),
     ),
     (
         "WHERE A DIP WOULD HIDE",
         "Thirty cells, and none of them survives",
-        "Split by league and position: three cells clear zero on their own, and none of "
-        "those three survives Benjamini\u2013Hochberg at 5%. Thirty looks is what chance "
-        "looks like. The post does not pick a winner.",
+        "Thirty comparisons, league by position. Three of them clear zero on their own, "
+        "and none of those three survives the correction you need when you look thirty "
+        "times. That is what chance looks like. The post does not pick a winner.",
         "index.qmd \u00b7 Figure 4",
         (96, 7955, 628, 8448),
     ),
     (
         "WHO DISAPPEARS IN NOVEMBER",
         "November is busier, not emptier",
-        "11.1% of player-seasons reach 450 minutes in November, against 7.4% in the average "
-        "other month: 211 minutes against 174. The players who drop out of November are not "
-        "hiding a dip.",
+        "More player-seasons reach 450 minutes in November than in an ordinary month \u2014 "
+        "11.1% against 7.4% \u2014 and a November month averages 211 minutes of football, "
+        "an ordinary month 174. November is the month the regulars play, so the players it "
+        "loses are not hiding a bad one.",
         "index.qmd \u00b7 Figure 5",
         (96, 8758, 628, 9168),
     ),
     (
         "THE VERDICT",
         "No meaningful dip",
-        "The rule was fixed before the estimate: a meaningful dip is 0.10 points or more. "
-        "The adjusted 90% interval is +0.001 to +0.034, wholly inside \u00b10.10. A dip the size "
-        "a pundit means by \u201cform drops\u201d is not there.",
+        "The rule was fixed before the numbers arrived: a dip means 0.10 points or more. "
+        "Fully adjusted, the range is +0.001 to +0.034, all of it inside that. The dip a "
+        "pundit means by \u201cform drops\u201d is not in this data.",
         "index.qmd \u00b7 The verdict",
         (96, 9230, 628, 9460),
     ),
