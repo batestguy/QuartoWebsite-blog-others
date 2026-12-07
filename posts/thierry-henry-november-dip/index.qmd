@@ -13,6 +13,11 @@ tags:
 engine: knitr
 code-fold: true
 code-summary: "Show the analysis"
+# The video's poster is named in a `poster=` attribute, which Quarto's resource
+# scan does not read, so without this line it is left out of _site and the
+# player shows an empty box. The mp4 itself is found through <source src>.
+resources:
+  - video-poster.jpg
 image: thumbnail.png
 image-alt: "Twelve monthly rating points with confidence intervals and November highlighted, showing where the year's high and low points fall."
 ---
@@ -43,6 +48,18 @@ Turned into something a dataset can answer:
 > **H1.** A player's average match rating in November is lower than the same player's average in the other months of the same season.
 
 The post tests that sentence. It does not test the second half of the pundit claim — that teams dip because players do. That is a separate link, and it is left open at the end.
+
+## The two-minute version
+
+<figure class="video-figure">
+<video controls preload="none" playsinline poster="video-poster.jpg">
+<source src="henry-november-dip.mp4" type="video/mp4">
+Your browser will not play this file. <a href="henry-november-dip.mp4">Download it</a> — 17 MB, MP4.
+</video>
+<figcaption>Two minutes, thirteen seconds. Three readings of what Henry said, the one this post tests, and the code and page behind each step. <a href="henry-november-dip.mp4" download>Download the file</a> (17 MB) to keep or watch offline.</figcaption>
+</figure>
+
+The recording is a companion to the argument, not a substitute for it: the numbers below are the evidence, and the video says which of them matter.
 
 ## Counter-claim
 

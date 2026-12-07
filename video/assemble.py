@@ -10,6 +10,7 @@ cut rather than of the layout. make_script_doc.py imports them, so the caption
 sheet always reports the timing of the cut it describes.
 """
 
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -135,6 +136,13 @@ def main():
         "-movflags", "+faststart", "-shortest", OUT,
     ])
     print(f"\nwrote {OUT}")
+
+    # The post embeds this cut from its own folder — nothing under video/ is
+    # copied into _site — so the published copy is refreshed here. Left to hand
+    # copying, the page would eventually play an older version of the argument.
+    published = ROOT / "posts" / "thierry-henry-november-dip" / OUT.name
+    shutil.copyfile(OUT, published)
+    print("copied to " + str(published.relative_to(ROOT)))
 
 
 if __name__ == "__main__":

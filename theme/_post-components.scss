@@ -425,6 +425,34 @@
   }
 }
 
+// ── .video-figure — a recording of the argument ───────────────────────────────
+// A post may ship a clip of its own reasoning. The element is a real <video>
+// with `preload="none"`, so the poster (a frame from the recording) is the only
+// thing a reader downloads until they press play — a 17 MB file must not load on
+// every page view. The caption is styled like a figure caption because that is
+// what it is; Quarto does not manage this figure, so nothing wraps it for us.
+.video-figure {
+  margin: 1.9rem 0 2.2rem;
+
+  video {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+  }
+
+  figcaption {
+    margin-top: 0.65rem;
+    font-family: $font-mono;
+    font-size: 0.72rem;
+    line-height: 1.45;
+    letter-spacing: 0.01em;
+    color: var(--muted);
+  }
+}
+
 // ── Figure captions ───────────────────────────────────────────────────────────
 // Quarto emits every figure caption as a figcaption below the plot, numbered.
 // It comes with two problems, both now fixed here rather than per chunk.

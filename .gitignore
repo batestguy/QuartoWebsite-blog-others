@@ -8,13 +8,19 @@ _site/
 # output of a render, same as _site/ — regenerate it rather than commit it.
 _verify/
 
-# ── video/ is built locally, not published. ──────────────────────────────────
+# ── video/ is a build directory; the shipped copy lives with its post. ───────
 # The source media are third-party copyrighted files sitting at the repo root:
 # 35 seconds of CBS Sports footage and a commercial track. This repo is PUBLIC,
-# so they stay untracked, and so does anything derived from them — the finished
-# mp4 and the ffmpeg segment cache. What IS committed is the material under our
-# own copyright: build_frames.py, assemble.py, the rendered frames, the caption
+# so they stay untracked, along with the ffmpeg segment cache and the build
+# output in this folder. What IS committed is the material under our own
+# copyright: build_frames.py, assemble.py, the rendered frames, the caption
 # sheet and the page capture the splitscreen is cropped from.
+#
+# One exception, on purpose and by request: the finished cut is published with
+# the post that argues it, as posts/thierry-henry-november-dip/
+# henry-november-dip.mp4, because nothing under video/ is copied into the site.
+# Rebuilding the video means re-copying it there — assemble.py prints the
+# command. Do not "clean up" that file; the post embeds it.
 # Named rather than `*.mp4` / `*.mp3`: a post may legitimately ship a clip, and a
 # blanket rule would drop it silently.
 /Thierry recalls being warned*.mp4
