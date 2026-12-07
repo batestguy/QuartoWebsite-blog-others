@@ -108,6 +108,16 @@ def main():
                             im, kicker, head, body, chip=chip))
         t += assemble.CARD_SECONDS
 
+    for im in build_frames.outro_images():
+        n += 1
+        stages.append(stage(n, "closing card", t, assemble.OUTRO_SECONDS, im,
+                            build_frames.OUTRO["kicker"],
+                            build_frames.OUTRO["headline"],
+                            build_frames.OUTRO["body"],
+                            chip=f"{build_frames.OUTRO['site']}  \u00b7  "
+                                 f"{build_frames.OUTRO['repo']}"))
+        t += assemble.OUTRO_SECONDS
+
     total = t
 
     page = f"""<!doctype html>
@@ -198,7 +208,8 @@ def main():
   Nothing here rebuilds the video &mdash; that waits until the words are settled.</p>
   <p class="sub note">Total runtime {mmss(total)} ({total:.1f}s):
   {assemble.CLAIM_SECONDS:g}s of clip, {sum(assemble.SLIDE_SECONDS):.1f}s of white
-  slides, {len(build_frames.CARDS) * assemble.CARD_SECONDS:.1f}s of split screen.
+  slides, {len(build_frames.CARDS) * assemble.CARD_SECONDS:.1f}s of split screen,
+  {len(build_frames.outro_images()) * assemble.OUTRO_SECONDS:.1f}s of closing card.
   Each stage shows when it starts and how long it is on screen, so a caption is
   always being judged against the time it has.</p>
 </div></header>

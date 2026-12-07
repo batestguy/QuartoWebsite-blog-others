@@ -237,6 +237,88 @@ CARDS = [
     ),
 ]
 
+# ---------------------------------------------------------------- the outro
+
+POSTS = ROOT.parent / "posts"
+
+OUTRO_BG = "#161a1e"
+OUTRO_INK = "#f1f4f6"
+OUTRO_MUTED = "#9aa4ae"
+OUTRO_TEAL = "#5eead4"
+
+# The closing card is the only frame that is not white, which is what makes it
+# read as an ending rather than as another beat of the argument.
+OUTRO = {
+    "kicker": "MORE LIKE THIS",
+    "headline": "There is more where this came from.",
+    "body": "Every post on the site is worked out the same way: the data, the code, "
+            "the figures, and the reasoning in plain words. Henry's November is one "
+            "post. These are three others.",
+    "site": "batestguy.github.io/QuartoWebsite-blog-others",
+    "repo": "github.com/batestguy",
+    # (still, category, title, vertical focus: 0 keeps the top, 0.5 the centre)
+    "cards": [
+        (POSTS / "how-big-should-the-spoon-be" / "thumbnail.png",
+         "PRIOR SIMULATIONS", "How big should the spoon be?", 0.5),
+        (POSTS / "nigeria-violence-2015-2025" / "thumbnail.png",
+         "STATS CASES",
+         "Which Nigerian states got worse, and their deadliest months", 0.5),
+        (POSTS / "standard-error-plainly" / "gauss-1840.jpg",
+         "BOOK REVISIONS", "The standard error, derived in bands", 0.10),
+    ],
+}
+
+
+def fit_crop(im, w, h, focus):
+    """Cover a w x h box with the image, keeping the horizontal centre."""
+    scale = max(w / im.width, h / im.height)
+    im = im.resize((round(im.width * scale), round(im.height * scale)), Image.LANCZOS)
+    left = (im.width - w) // 2
+    top = int((im.height - h) * focus)
+    return im.crop((left, top, left + w, top + h))
+
+
+def render_outro():
+    im = Image.new("RGB", (W * S, H * S), OUTRO_BG)
+    d = ImageDraw.Draw(im)
+
+    x = 160 * S
+    d.text((x, 104 * S), OUTRO["kicker"], font=font(MONO, 19), fill=OUTRO_TEAL)
+    d.line([(x, 146 * S), (x + 72 * S, 146 * S)], fill=OUTRO_TEAL, width=3 * S)
+
+    d.text((x, 186 * S), OUTRO["headline"], font=font(SANS_B, 58), fill=OUTRO_INK)
+    draw_para(d, OUTRO["body"], font(SERIF, 29), x, 288 * S, 1250 * S,
+              OUTRO_MUTED, 44 * S)
+
+    d.text((x, 436 * S), OUTRO["site"], font=font(MONO_B, 27), fill=OUTRO_TEAL)
+    d.text((x + d.textlength(OUTRO["site"], font=font(MONO_B, 27)) + 30 * S, 436 * S),
+           OUTRO["repo"], font=font(MONO, 27), fill=OUTRO_MUTED)
+
+    # ---- three covers, each a still from a real post
+    card_w, card_h = 506, 300
+    gap = int((W - 2 * 160 - 3 * card_w) / 2)
+    top = 546
+    for i, (still, category, title, focus) in enumerate(OUTRO["cards"]):
+        cx = 160 + i * (card_w + gap)
+        shot = fit_crop(Image.open(still).convert("RGB"), card_w * S, card_h * S, focus)
+        im.paste(shot, (cx * S, top * S))
+        d.rectangle([cx * S, top * S, (cx + card_w) * S - 1, (top + card_h) * S - 1],
+                    outline="#2b3238", width=2 * S)
+
+        d.text((cx * S, (top + card_h + 28) * S), category,
+               font=font(MONO, 15), fill=OUTRO_TEAL)
+        y = (top + card_h + 54) * S
+        for line in wrap(d, title, font(SANS_B, 23), card_w * S):
+            d.text((cx * S, y), line, font=font(SANS_B, 23), fill=OUTRO_INK)
+            y += 31 * S
+
+    d.line([(x, 1002 * S), ((W - 160) * S, 1002 * S)], fill="#2b3238", width=2 * S)
+    d.text((x, 1022 * S), "Batesthommie  \u00b7  data, code and the reasoning in between",
+           font=font(MONO, 15), fill=OUTRO_MUTED)
+
+    return im.resize((W, H), Image.LANCZOS)
+
+
 LEFT_W = 760
 PAD = 62
 PANEL_X = LEFT_W + 34
@@ -304,12 +386,27 @@ def card_images():
     return [render_card(i, len(CARDS), *c) for i, c in enumerate(CARDS)]
 
 
+_OUTRO = None
+
+
+def outro_images():
+    """Rendered once and reused: assemble.py asks for this twice."""
+    global _OUTRO
+    if _OUTRO is None:
+        _OUTRO = [render_outro()]
+    return _OUTRO
+
+
 def main():
     for i, im in enumerate(slide_images(), start=1):
         im.save(OUT / f"slide_{i}.png")
     for i, im in enumerate(card_images(), start=1):
         im.save(OUT / f"card_{i}.png")
-    print(f"wrote {len(SLIDES)} slides and {len(CARDS)} cards to {OUT}")
+    outro = outro_images()
+    for i, im in enumerate(outro, start=1):
+        im.save(OUT / f"outro_{i}.png")
+    print(f"wrote {len(SLIDES)} slides, {len(CARDS)} cards and {len(outro)} outro "
+          f"to {OUT}")
 
 
 if __name__ == "__main__":

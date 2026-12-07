@@ -3,6 +3,7 @@
 0:00 - 0:35   the claim itself, full frame
 0:35 - 1:13   white slides: what Henry meant, three readings, the one we tested
 1:13 - 2:04   split screen: captions left, our results right, music underneath
+2:04 - 2:13   dark closing card: the site, the repo, three other posts
 
 Durations live here, not in build_frames.py, because they are a property of the
 cut rather than of the layout. make_script_doc.py imports them, so the caption
@@ -38,6 +39,8 @@ CLAIM_SECONDS = 35.0
 # reading we tested. The last is longest because it carries the defence.
 SLIDE_SECONDS = [6.6, 7.2, 7.8, 7.8, 9.2]
 CARD_SECONDS = 5.6
+# Long enough to read three titles and the address, not long enough to linger.
+OUTRO_SECONDS = 9.5
 FPS = 30
 
 assert len(SLIDE_SECONDS) == len(build_frames.SLIDES), (
@@ -92,6 +95,14 @@ def main():
             "-vf", f"fps={FPS}",
         ]))
 
+    # ---- 4. the closing card
+    for i in range(1, len(build_frames.outro_images()) + 1):
+        print(f"outro {i}")
+        parts.append(seg(f"outro_{i}", [
+            "-loop", "1", "-t", str(OUTRO_SECONDS), "-i", FRAMES / f"outro_{i}.png",
+            "-vf", f"fps={FPS}",
+        ]))
+
     listing = WORK / "concat.txt"
     listing.write_text("".join(f"file '{p.as_posix()}'\n" for p in parts))
 
@@ -100,7 +111,8 @@ def main():
     run([FFMPEG, "-y", "-loglevel", "error", "-f", "concat", "-safe", "0",
          "-i", listing, "-c", "copy", silent])
 
-    our_part = sum(SLIDE_SECONDS) + len(build_frames.CARDS) * CARD_SECONDS
+    our_part = (sum(SLIDE_SECONDS) + len(build_frames.CARDS) * CARD_SECONDS
+                + len(build_frames.outro_images()) * OUTRO_SECONDS)
     total = CLAIM_SECONDS + our_part
     print(f"our part {our_part:.1f}s, total {total:.1f}s")
 
