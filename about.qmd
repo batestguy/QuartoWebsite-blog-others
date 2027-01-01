@@ -137,7 +137,7 @@ Seven peer-reviewed papers in health and applied statistics —
 
 ## Toolbox
 
-- **AI engineering** — retrieval-augmented generation, embeddings and hybrid search, multi-agent workflows, citation checks and guardrails, answer evaluation, models that run on a phone; LangChain, LangGraph, FAISS, pgvector, ONNX Runtime, sherpa-onnx, DeepSeek, Gemini
+- **AI engineering** — language-model fine-tuning with LoRA, training search and re-ranking models, retrieval-augmented generation, embeddings and hybrid search, multi-agent workflows, citation checks and guardrails, answer evaluation, models that run on a phone; Unsloth, Hugging Face Transformers, Sentence Transformers, llama.cpp, LangChain, LangGraph, FAISS, pgvector, ONNX Runtime, sherpa-onnx, DeepSeek, Gemini
 - **Machine learning engineering** — training pipelines, transformer fine-tuning, calibration, testing on later data, model versioning, scheduled retraining, drift monitoring and rollback; scikit-learn, XGBoost, LightGBM, PyTorch, TensorFlow/Keras, MLflow, DVC, Databricks, Evidently
 - **Statistics** — PyMC, ArviZ, R-INLA, survey, SciPy; Bayesian, survival, spatial and time-series models
 - **Causal inference** — dagitty, fixest, DoubleML, sensemakr, Synth, synthdid, gsynth
