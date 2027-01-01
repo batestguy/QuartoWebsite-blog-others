@@ -73,8 +73,10 @@ website:
         aria-label: Email
       - icon: rss
         href: blog.xml
+        aria-label: RSS feed
       - icon: github
         href: https://github.com/batestguy/QuartoWebsite-blog-others
+        aria-label: Source code on GitHub
 
 format:
   html:

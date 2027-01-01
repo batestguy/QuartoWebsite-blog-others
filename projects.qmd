@@ -28,9 +28,104 @@ Each entry keeps its heading OUTSIDE the grid so anchors and the TOC behave
 exactly as before, and the grid collapses to one column on a phone. No theme/
 change was needed: .grid and .g-col-* are Bootstrap classes Quarto ships.
 
-STILL ON PLACEHOLDER CARDS (no screenshot yet): soccer-euro-sa, silman-anki.
-Both need code executed to produce the artifact. See the note in CLAUDE.local.md.
+  dtm-sentinel          poster frame of the demo video in that repo
+  disability-rights-assistant, combatfinrisk, price-intelligence, saurara
+                        screenshots under docs/ in each repo
+  soccer-world-cup      top panel of docs/screenshots/continental-strength.png
+
+STILL ON A PLACEHOLDER CARD (no screenshot yet): silman-anki.
 -->
+
+## AI and machine learning engineering
+
+### [DTM Sentinel: displacement monitoring](https://github.com/batestguy/nigeria-idp-drift-monitor)
+
+::: {.grid}
+::: {.g-col-12 .g-col-md-3}
+![](images/projects/dtm-sentinel.jpg){fig-alt="A frame from the demo video. The North-East total rose 1.5 percent, from 2,333,190 to 2,368,731, while Gombi in Adamawa rose 80 percent, from 7,170 to 12,931."}
+:::
+::: {.g-col-12 .g-col-md-9}
+Checks each new round of IOM's displacement figures for Nigeria against every
+area's own past, and passes unusual changes to a person. In the latest rounds the
+North-East total rose 1.5% while Gombi's count rose 80%, which the total hides.
+It checked 306 totals and raised 13 alerts. **No one has judged those alerts yet,
+so I claim no accuracy.**
+
+The engineering is the point: versioned data and models, a recorded approval for
+each model, rollback, and a recovery drill that rebuilt the approved model exactly
+on an empty machine. *Python, MLflow, DVC, DuckDB, FastAPI, Docker, Databricks,
+GitHub Actions.*
+
+**[Three-minute demo](https://batestguy.github.io/nigeria-idp-drift-monitor/demo/)** ·
+**[Live monitor](https://batestguy.github.io/nigeria-idp-drift-monitor/)**
+:::
+:::
+
+### [Disability Rights Assistant](https://github.com/batestguy/NGOdisabilityRAG)
+
+::: {.grid}
+::: {.g-col-12 .g-col-md-3}
+![](images/projects/disability-rights-assistant.jpg){fig-alt="The assistant answering a question about work, quoting clause 29 of the Disability Act under a national helpline number, with language and accessibility settings on the left."}
+:::
+::: {.g-col-12 .g-col-md-9}
+Answers questions on Nigeria's Disability Act and Constitution in five languages,
+and checks every quotation against its source. It finds the right passage for
+63–65% of questions it had not seen. It works by voice, keyboard and screen
+reader, and offline on Android. Not yet reviewed by a lawyer. *LangChain,
+LangGraph, FAISS, scikit-learn, DeepSeek, Gemini, ONNX Runtime, Kotlin.*
+
+**[Open the app](https://ngodisabilityrag.onrender.com)**
+:::
+:::
+
+### [CombatFinRiskAfrica: fraud and credit risk](https://github.com/batestguy/CombatFinRiskAfrica)
+
+::: {.grid}
+::: {.g-col-12 .g-col-md-3}
+![](images/projects/combatfinrisk.jpg){fig-alt="The payment review screen, marked as a synthetic demo, with five fictional open cases and a weekly workload falling from 70 to 35."}
+:::
+::: {.g-col-12 .g-col-md-9}
+A fraud and credit-risk desk that shows its evidence. The credit model scores an
+AUC of 0.6685 on 518,334 later loans, a modest result stated as it is. An AI
+assistant drafts case notes, and each draft is checked before anyone sees it: in
+six live tests, all three altered drafts were caught. The payment cases are
+fictional. *LightGBM, dbt, PostgreSQL, MLflow, Evidently, LangGraph, DeepSeek,
+Docker.*
+
+**[Open the app](https://batestguy.github.io/CombatFinRiskAfrica/)**
+:::
+:::
+
+### [Saurara: Hausa speech to English text](https://github.com/batestguy/saurara-transcription-app)
+
+::: {.grid}
+::: {.g-col-12 .g-col-md-3}
+![](images/projects/saurara.jpg){fig-alt="Three phone screens: recording an interview, correcting the Hausa text beside its audio, and reading the English draft."}
+:::
+::: {.g-col-12 .g-col-md-9}
+An Android app that turns a Hausa interview into text on the phone itself, with no
+internet, for a person to correct by ear before an English draft is made. The
+first draft gets 34.5% of words wrong (95% CI 30.3–39.1), which is why every part
+is checked by a person. Trial version 1.3. *sherpa-onnx, ONNX Runtime, Kotlin,
+LangGraph, Cloudflare.*
+:::
+:::
+
+### [Price intelligence pipeline](https://github.com/batestguy/tobacco-price-intelligence)
+
+::: {.grid}
+::: {.g-col-12 .g-col-md-3}
+![](images/projects/price-intelligence.jpg){fig-alt="The executive page, recommending small price changes by product, above the naira rate, inflation, consumer sentiment and a news crisis score."}
+:::
+::: {.g-col-12 .g-col-md-9}
+Collects market data and news twice a day and retrains weekly. The demand forecast
+misses by 10.9%, against 13.8% for a naive baseline, and a fine-tuned FinBERT
+reads news tone at 76.8% accuracy against 71.0%. The sales data are synthetic.
+*XGBoost, Hugging Face Transformers, Supabase, Streamlit, GitHub Actions.*
+
+**[Open the dashboard](https://tobacco-price-intelligence.streamlit.app)**
+:::
+:::
 
 ## Research and modelling
 
@@ -90,21 +185,20 @@ this site.
 :::
 :::
 
-### [Soccer: Bayesian World Cup prediction](https://github.com/batestguy/soccer-eurovsSA)
+### [Bayesian World Cup prediction](https://github.com/batestguy/soccer-eurovsSA)
 
 ::: {.grid}
 ::: {.g-col-12 .g-col-md-3}
-![](images/projects/soccer-euro-sa.svg){fig-alt="Card reading EvS, Causal DAG"}
+![](images/projects/soccer-world-cup.jpg){fig-alt="Monthly team strength since the early 1990s, with a fitted trend for South American teams above the trend for European teams."}
 :::
 ::: {.g-col-12 .g-col-md-9}
 Europe versus South America, worked as a causal problem before a predictive one.
-Currently at stage one: the causal DAG, the implied conditional independencies,
-and an explicit identification statement, with latent team strength modelled as
-an unobserved node.
+The causal graph came first; the model followed, fitted to 22 World Cups and run
+through 50,000 simulated tournaments. Teams with little history borrow strength
+from the rest, and the app lets you ask what would change if a factor were set by
+hand. *PyMC, NumPyro, ArviZ, NetworkX, Gradio.*
 
-**Early and incomplete** — the DAG and its validation exist, the model does not
-yet. It is here because the ordering is the point: the identification argument is
-written down before anything is fitted.
+**[Open the app](https://bayesian-world-cup-prediction.onrender.com)**
 :::
 :::
 

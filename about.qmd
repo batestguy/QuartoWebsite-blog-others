@@ -1,6 +1,6 @@
 ---
 title: "Jerry Bannister Zachary"
-subtitle: "Statistician · Data scientist"
+subtitle: "Applied statistician · Data scientist · AI/ML engineer"
 about:
   template: trestles
   image: images/profile.jpg
@@ -102,10 +102,10 @@ what is here is written to be run again rather than read once.
 
 The whole record in one file: the degrees and honours, the seven peer-reviewed
 papers, ten years of federal reporting at ATBU, the consultancy, and the software.
-It is the version I send when applying, current as of October 2026.
+Current as of January 2027.
 
 ::: {.contact-card}
-[Download the CV — PDF, 7 pages, 252 KB](files/cv/jerry-bannister-cv.pdf){download="Jerry-Zachary-Bannister-CV.pdf"}
+[Download the CV — PDF, 7 pages, 259 KB](files/cv/jerry-bannister-cv.pdf){download="Jerry-Zachary-Bannister-CV.pdf"}
 :::
 
 ## Education and honours
@@ -127,6 +127,8 @@ Seven peer-reviewed papers in health and applied statistics —
 
 ## Selected work
 
+- **[DTM Sentinel](https://github.com/batestguy/nigeria-idp-drift-monitor)** — checks every new round of Nigerian displacement figures against each area's own past; 306 totals checked, 13 alerts for a person to judge, and the approved model rebuilt exactly on an empty machine. Alert accuracy is not yet reviewed.
+- **[CombatFinRiskAfrica](https://github.com/batestguy/CombatFinRiskAfrica)** — credit model at AUC 0.6685 on 518,334 later loans, with an AI assistant whose drafts are checked first; all three altered drafts were caught in six live tests.
 - **[Tobacco price intelligence](https://github.com/batestguy/tobacco-price-intelligence)** — XGBoost demand forecast at 10.9% MAPE against a 13.8% naive baseline; fine-tuned FinBERT at 76.8% against a 71.0% majority class.
 - **[Crude blend optimizer](https://github.com/batestguy/dangote-refinery-optimizer)** — yield surrogates at R² ≥ 0.982 drive differential evolution to within $0.005/bbl of the exact LP optimum, with VaR/CVaR over 10,000 price scenarios.
 - **[Disability rights assistant](https://github.com/batestguy/NGOdisabilityRAG)** — quotes the 2018 Act and the Constitution word for word with a citation on every excerpt; held-out strict recall 0.63–0.65, zero false refusals, WCAG 2.2 AA with no axe violations across 33 views.
@@ -135,10 +137,13 @@ Seven peer-reviewed papers in health and applied statistics —
 
 ## Toolbox
 
-- **Languages** — Python · R · SQL · TypeScript/JavaScript
-- **Statistics and ML** — PyMC, scikit-learn, XGBoost, TensorFlow/Keras, SciPy optimisation, survival, spatial and time-series models
+- **AI engineering** — retrieval-augmented generation, embeddings and hybrid search, multi-agent workflows, citation checks and guardrails, answer evaluation, models that run on a phone; LangChain, LangGraph, FAISS, pgvector, ONNX Runtime, sherpa-onnx, DeepSeek, Gemini
+- **Machine learning engineering** — training pipelines, transformer fine-tuning, calibration, testing on later data, model versioning, scheduled retraining, drift monitoring and rollback; scikit-learn, XGBoost, LightGBM, PyTorch, TensorFlow/Keras, MLflow, DVC, Databricks, Evidently
+- **Statistics** — PyMC, ArviZ, R-INLA, survey, SciPy; Bayesian, survival, spatial and time-series models
+- **Causal inference** — dagitty, fixest, DoubleML, sensemakr, Synth, synthdid, gsynth
+- **Data engineering** — SQL, dbt, DuckDB, PostgreSQL, Pydantic, Git, GitHub Actions, Docker, FastAPI, Supabase, Cloudflare, Render
 - **Apps and reporting** — Quarto, Shiny, Streamlit, Gradio, React, Tableau, Power BI
-- **Engineering** — Git, GitHub Actions, Docker, Supabase, Cloudflare Pages, Render
+- **Languages** — Python, R, SQL, TypeScript/JavaScript, Kotlin
 - **Accessibility** — WCAG 2.2 AA, keyboard navigation, screen-reader layouts, axe audits
 
 ## Areas I work in
