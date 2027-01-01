@@ -358,11 +358,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#research-and-modelling" id="toc-research-and-modelling" class="nav-link active" data-scroll-target="#research-and-modelling">Research and modelling</a>
+  <li><a href="#ai-and-machine-learning-engineering" id="toc-ai-and-machine-learning-engineering" class="nav-link active" data-scroll-target="#ai-and-machine-learning-engineering">AI and machine learning engineering</a>
+  <ul class="collapse">
+  <li><a href="#dtm-sentinel-displacement-monitoring" id="toc-dtm-sentinel-displacement-monitoring" class="nav-link" data-scroll-target="#dtm-sentinel-displacement-monitoring">DTM Sentinel: displacement monitoring</a></li>
+  <li><a href="#disability-rights-assistant" id="toc-disability-rights-assistant" class="nav-link" data-scroll-target="#disability-rights-assistant">Disability Rights Assistant</a></li>
+  <li><a href="#combatfinriskafrica-fraud-and-credit-risk" id="toc-combatfinriskafrica-fraud-and-credit-risk" class="nav-link" data-scroll-target="#combatfinriskafrica-fraud-and-credit-risk">CombatFinRiskAfrica: fraud and credit risk</a></li>
+  <li><a href="#saurara-hausa-speech-to-english-text" id="toc-saurara-hausa-speech-to-english-text" class="nav-link" data-scroll-target="#saurara-hausa-speech-to-english-text">Saurara: Hausa speech to English text</a></li>
+  <li><a href="#price-intelligence-pipeline" id="toc-price-intelligence-pipeline" class="nav-link" data-scroll-target="#price-intelligence-pipeline">Price intelligence pipeline</a></li>
+  </ul></li>
+  <li><a href="#research-and-modelling" id="toc-research-and-modelling" class="nav-link" data-scroll-target="#research-and-modelling">Research and modelling</a>
   <ul class="collapse">
   <li><a href="#messi-vs-ronaldo-the-weighted-case" id="toc-messi-vs-ronaldo-the-weighted-case" class="nav-link" data-scroll-target="#messi-vs-ronaldo-the-weighted-case">Messi vs Ronaldo — the weighted case</a></li>
   <li><a href="#bayesian-change-point-detection-in-nigerian-rainfall" id="toc-bayesian-change-point-detection-in-nigerian-rainfall" class="nav-link" data-scroll-target="#bayesian-change-point-detection-in-nigerian-rainfall">Bayesian Change-Point Detection in Nigerian Rainfall</a></li>
-  <li><a href="#soccer-bayesian-world-cup-prediction" id="toc-soccer-bayesian-world-cup-prediction" class="nav-link" data-scroll-target="#soccer-bayesian-world-cup-prediction">Soccer: Bayesian World Cup prediction</a></li>
+  <li><a href="#bayesian-world-cup-prediction" id="toc-bayesian-world-cup-prediction" class="nav-link" data-scroll-target="#bayesian-world-cup-prediction">Bayesian World Cup prediction</a></li>
   </ul></li>
   <li><a href="#software-built-for-someone-else-to-use" id="toc-software-built-for-someone-else-to-use" class="nav-link" data-scroll-target="#software-built-for-someone-else-to-use">Software built for someone else to use</a>
   <ul class="collapse">
@@ -423,9 +431,76 @@ Each entry keeps its heading OUTSIDE the grid so anchors and the TOC behave
 exactly as before, and the grid collapses to one column on a phone. No theme/
 change was needed: .grid and .g-col-* are Bootstrap classes Quarto ships.
 
-STILL ON PLACEHOLDER CARDS (no screenshot yet): soccer-euro-sa, silman-anki.
-Both need code executed to produce the artifact. See the note in CLAUDE.local.md.
+  dtm-sentinel          poster frame of the demo video in that repo
+  disability-rights-assistant, combatfinrisk, price-intelligence, saurara
+                        screenshots under docs/ in each repo
+  soccer-world-cup      top panel of docs/screenshots/continental-strength.png
+
+STILL ON A PLACEHOLDER CARD (no screenshot yet): silman-anki.
 -->
+<section id="ai-and-machine-learning-engineering" class="level2">
+<h2 class="anchored" data-anchor-id="ai-and-machine-learning-engineering">AI and machine learning engineering</h2>
+<section id="dtm-sentinel-displacement-monitoring" class="level3">
+<h3 class="anchored" data-anchor-id="dtm-sentinel-displacement-monitoring"><a href="https://github.com/batestguy/nigeria-idp-drift-monitor">DTM Sentinel: displacement monitoring</a></h3>
+<div class="grid">
+<div class="g-col-12 g-col-md-3">
+<p><img src="images/projects/dtm-sentinel.jpg" class="img-fluid" alt="A frame from the demo video. The North-East total rose 1.5 percent, from 2,333,190 to 2,368,731, while Gombi in Adamawa rose 80 percent, from 7,170 to 12,931."></p>
+</div>
+<div class="g-col-12 g-col-md-9">
+<p>Checks each new round of IOM’s displacement figures for Nigeria against every area’s own past, and passes unusual changes to a person. In the latest rounds the North-East total rose 1.5% while Gombi’s count rose 80%, which the total hides. It checked 306 totals and raised 13 alerts. <strong>No one has judged those alerts yet, so I claim no accuracy.</strong></p>
+<p>The engineering is the point: versioned data and models, a recorded approval for each model, rollback, and a recovery drill that rebuilt the approved model exactly on an empty machine. <em>Python, MLflow, DVC, DuckDB, FastAPI, Docker, Databricks, GitHub Actions.</em></p>
+<p><strong><a href="https://batestguy.github.io/nigeria-idp-drift-monitor/demo/">Three-minute demo</a></strong> · <strong><a href="https://batestguy.github.io/nigeria-idp-drift-monitor/">Live monitor</a></strong></p>
+</div>
+</div>
+</section>
+<section id="disability-rights-assistant" class="level3">
+<h3 class="anchored" data-anchor-id="disability-rights-assistant"><a href="https://github.com/batestguy/NGOdisabilityRAG">Disability Rights Assistant</a></h3>
+<div class="grid">
+<div class="g-col-12 g-col-md-3">
+<p><img src="images/projects/disability-rights-assistant.jpg" class="img-fluid" alt="The assistant answering a question about work, quoting clause 29 of the Disability Act under a national helpline number, with language and accessibility settings on the left."></p>
+</div>
+<div class="g-col-12 g-col-md-9">
+<p>Answers questions on Nigeria’s Disability Act and Constitution in five languages, and checks every quotation against its source. It finds the right passage for 63–65% of questions it had not seen. It works by voice, keyboard and screen reader, and offline on Android. Not yet reviewed by a lawyer. <em>LangChain, LangGraph, FAISS, scikit-learn, DeepSeek, Gemini, ONNX Runtime, Kotlin.</em></p>
+<p><strong><a href="https://ngodisabilityrag.onrender.com">Open the app</a></strong></p>
+</div>
+</div>
+</section>
+<section id="combatfinriskafrica-fraud-and-credit-risk" class="level3">
+<h3 class="anchored" data-anchor-id="combatfinriskafrica-fraud-and-credit-risk"><a href="https://github.com/batestguy/CombatFinRiskAfrica">CombatFinRiskAfrica: fraud and credit risk</a></h3>
+<div class="grid">
+<div class="g-col-12 g-col-md-3">
+<p><img src="images/projects/combatfinrisk.jpg" class="img-fluid" alt="The payment review screen, marked as a synthetic demo, with five fictional open cases and a weekly workload falling from 70 to 35."></p>
+</div>
+<div class="g-col-12 g-col-md-9">
+<p>A fraud and credit-risk desk that shows its evidence. The credit model scores an AUC of 0.6685 on 518,334 later loans, a modest result stated as it is. An AI assistant drafts case notes, and each draft is checked before anyone sees it: in six live tests, all three altered drafts were caught. The payment cases are fictional. <em>LightGBM, dbt, PostgreSQL, MLflow, Evidently, LangGraph, DeepSeek, Docker.</em></p>
+<p><strong><a href="https://batestguy.github.io/CombatFinRiskAfrica/">Open the app</a></strong></p>
+</div>
+</div>
+</section>
+<section id="saurara-hausa-speech-to-english-text" class="level3">
+<h3 class="anchored" data-anchor-id="saurara-hausa-speech-to-english-text"><a href="https://github.com/batestguy/saurara-transcription-app">Saurara: Hausa speech to English text</a></h3>
+<div class="grid">
+<div class="g-col-12 g-col-md-3">
+<p><img src="images/projects/saurara.jpg" class="img-fluid" alt="Three phone screens: recording an interview, correcting the Hausa text beside its audio, and reading the English draft."></p>
+</div>
+<div class="g-col-12 g-col-md-9">
+<p>An Android app that turns a Hausa interview into text on the phone itself, with no internet, for a person to correct by ear before an English draft is made. The first draft gets 34.5% of words wrong (95% CI 30.3–39.1), which is why every part is checked by a person. Trial version 1.3. <em>sherpa-onnx, ONNX Runtime, Kotlin, LangGraph, Cloudflare.</em></p>
+</div>
+</div>
+</section>
+<section id="price-intelligence-pipeline" class="level3">
+<h3 class="anchored" data-anchor-id="price-intelligence-pipeline"><a href="https://github.com/batestguy/tobacco-price-intelligence">Price intelligence pipeline</a></h3>
+<div class="grid">
+<div class="g-col-12 g-col-md-3">
+<p><img src="images/projects/price-intelligence.jpg" class="img-fluid" alt="The executive page, recommending small price changes by product, above the naira rate, inflation, consumer sentiment and a news crisis score."></p>
+</div>
+<div class="g-col-12 g-col-md-9">
+<p>Collects market data and news twice a day and retrains weekly. The demand forecast misses by 10.9%, against 13.8% for a naive baseline, and a fine-tuned FinBERT reads news tone at 76.8% accuracy against 71.0%. The sales data are synthetic. <em>XGBoost, Hugging Face Transformers, Supabase, Streamlit, GitHub Actions.</em></p>
+<p><strong><a href="https://tobacco-price-intelligence.streamlit.app">Open the dashboard</a></strong></p>
+</div>
+</div>
+</section>
+</section>
 <section id="research-and-modelling" class="level2">
 <h2 class="anchored" data-anchor-id="research-and-modelling">Research and modelling</h2>
 <section id="messi-vs-ronaldo-the-weighted-case" class="level3">
@@ -455,15 +530,15 @@ Both need code executed to produce the artifact. See the note in CLAUDE.local.md
 </div>
 </div>
 </section>
-<section id="soccer-bayesian-world-cup-prediction" class="level3">
-<h3 class="anchored" data-anchor-id="soccer-bayesian-world-cup-prediction"><a href="https://github.com/batestguy/soccer-eurovsSA">Soccer: Bayesian World Cup prediction</a></h3>
+<section id="bayesian-world-cup-prediction" class="level3">
+<h3 class="anchored" data-anchor-id="bayesian-world-cup-prediction"><a href="https://github.com/batestguy/soccer-eurovsSA">Bayesian World Cup prediction</a></h3>
 <div class="grid">
 <div class="g-col-12 g-col-md-3">
-<p><img src="images/projects/soccer-euro-sa.svg" class="img-fluid" alt="Card reading EvS, Causal DAG"></p>
+<p><img src="images/projects/soccer-world-cup.jpg" class="img-fluid" alt="Monthly team strength since the early 1990s, with a fitted trend for South American teams above the trend for European teams."></p>
 </div>
 <div class="g-col-12 g-col-md-9">
-<p>Europe versus South America, worked as a causal problem before a predictive one. Currently at stage one: the causal DAG, the implied conditional independencies, and an explicit identification statement, with latent team strength modelled as an unobserved node.</p>
-<p><strong>Early and incomplete</strong> — the DAG and its validation exist, the model does not yet. It is here because the ordering is the point: the identification argument is written down before anything is fitted.</p>
+<p>Europe versus South America, worked as a causal problem before a predictive one. The causal graph came first; the model followed, fitted to 22 World Cups and run through 50,000 simulated tournaments. Teams with little history borrow strength from the rest, and the app lets you ask what would change if a factor were set by hand. <em>PyMC, NumPyro, ArviZ, NetworkX, Gradio.</em></p>
+<p><strong><a href="https://bayesian-world-cup-prediction.onrender.com">Open the app</a></strong></p>
 </div>
 </div>
 </section>
@@ -540,111 +615,58 @@ Both need code executed to produce the artifact. See the note in CLAUDE.local.md
 
 </main> <!-- /main -->
 <!--
-
   Normalises Quarto's three different category markups into one readable hook.
 
-
-
   As of Quarto 1.9.38 a category slug reaches the DOM in three shapes:
-
     listing chip    onclick="window.quartoListingCategory('c3RhdHMtY2FzZXM=')"   base64
-
     sidebar filter  data-category="c3RhdHMtY2FzZXM="                            base64
-
     post header     <div class="quarto-category">stats-cases</div>              text, no attribute
 
-
-
   Styling those directly would mean base64 string literals in the stylesheet —
-
   unreadable, and silently non-matching the day Quarto changes its encoding.
-
   This copies the decoded slug onto data-category-name so theme/_category-accents.scss
-
   can select on the same plain slugs that appear in CATEGORIES.md.
 
-
-
   Failure mode is deliberate: if this does not run, categories render in the
-
   default body colour. Nothing moves, nothing breaks, no category is shown the
-
   wrong colour — the accents are decoration, not navigation.
-
 -->
-
 <script>
-
   (function () {
-
     function decode(value) {
-
       try { return atob(value); } catch (e) { return value; }
-
     }
-
-
 
     function tag(el, name) {
-
       if (name) el.setAttribute("data-category-name", name.trim());
-
     }
-
-
 
     function normalise() {
-
       // Post header: the slug is the element's own text.
-
       document.querySelectorAll(".quarto-category").forEach(function (el) {
-
         tag(el, el.textContent);
-
       });
-
-
 
       // Listing chips: slug is the base64 argument inside the onclick handler.
-
       document.querySelectorAll(".listing-category").forEach(function (el) {
-
         var onclick = el.getAttribute("onclick") || "";
-
         var match = onclick.match(/'([^']*)'/);
-
         tag(el, match ? decode(match[1]) : el.textContent);
-
       });
-
-
 
       // Sidebar filter list: slug is base64 in data-category.
-
       document.querySelectorAll("[data-category]").forEach(function (el) {
-
         tag(el, decode(el.getAttribute("data-category")));
-
       });
-
     }
-
-
 
     if (document.readyState === "loading") {
-
       document.addEventListener("DOMContentLoaded", normalise);
-
     } else {
-
       normalise();
-
     }
-
   })();
-
 </script>
-
 <!--
 
   Adds three things to a post's metadata rule: which language actually executed,
@@ -1367,171 +1389,265 @@ Both need code executed to produce the artifact. See the note in CLAUDE.local.md
 <span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="co">exactly as before, and the grid collapses to one column on a phone. No theme/</span></span>
 <span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="co">change was needed: .grid and .g-col-* are Bootstrap classes Quarto ships.</span></span>
 <span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a><span class="co">STILL ON PLACEHOLDER CARDS (no screenshot yet): soccer-euro-sa, silman-anki.</span></span>
-<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a><span class="co">Both need code executed to produce the artifact. See the note in CLAUDE.local.md.</span></span>
-<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a><span class="co">--&gt;</span></span>
-<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a><span class="fu">## Research and modelling</span></span>
-<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a><span class="fu">### [Messi vs Ronaldo — the weighted case](https://github.com/batestguy/messi-vs-ronaldo-r)</span></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a><span class="co">  dtm-sentinel          poster frame of the demo video in that repo</span></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a><span class="co">  disability-rights-assistant, combatfinrisk, price-intelligence, saurara</span></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a><span class="co">                        screenshots under docs/ in each repo</span></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a><span class="co">  soccer-world-cup      top panel of docs/screenshots/continental-strength.png</span></span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a><span class="co">STILL ON A PLACEHOLDER CARD (no screenshot yet): silman-anki.</span></span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a><span class="co">--&gt;</span></span>
 <span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>::: {.grid}</span>
-<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>::: {.g-col-12 .g-col-md-3}</span>
-<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a><span class="al">![](images/projects/messi-vs-ronaldo.jpg)</span>{fig-alt="The dashboard's overview tab, with Messi and Ronaldo side by side above their club histories, and metric cards giving weighted goals per 90 of 0.1337 against 0.0384."}</span>
-<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>::: {.g-col-12 .g-col-md-9}</span>
-<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>An R Shiny dashboard that compares the two on **difficulty-adjusted** scoring</span>
-<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>rather than raw totals. Opponent Elo, venue, competition stage and away status</span>
-<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>are compressed into one difficulty score by a single global FAMD, and goals are</span>
-<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>weighted by it. The denominator is every valid minute — 2,201 appearances and</span>
-<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>181,081 minutes, with all 1,063 scoreless appearances kept in, which is where</span>
-<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>most comparisons quietly cheat.</span>
-<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>The result is the reason the project is worth reading. On the weighted index per</span>
-<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>90 the gap is **+0.0953 in Messi's favour** (0.1337 against 0.0384), and a seeded</span>
-<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>10,000-resample match bootstrap puts **96% of resampled differences above zero**</span>
-<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>— but the 95% percentile interval is **[−0.0120, +0.1999]**, which crosses it.</span>
-<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a>The dashboard reports both numbers side by side and refuses to print a</span>
-<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a>significance verdict or a winner badge. Cohen's *d* is +0.090.</span>
-<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a>It is a fixed 2002–2026 research snapshot, not a live feed of career totals, and</span>
-<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a>the limitations section says so in seven bullets. Runs from a precomputed bundle</span>
-<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a>rather than scraping at startup; the container is pinned by digest and runs</span>
-<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a>non-root.</span>
-<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a>**[Open the live dashboard](https://qqxot9-batest-hommie.shinyapps.io/messi-vs-ronaldo-r/)**</span>
-<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a><span class="fu">### [Bayesian Change-Point Detection in Nigerian Rainfall](https://github.com/batestguy/Bayesian-Change-Point-Detection-in-Nigerian-Rainfall-Patterns-A-Hierarchical-Analysis-Climate-Zones)</span></span>
-<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a>::: {.grid}</span>
-<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a>::: {.g-col-12 .g-col-md-3}</span>
-<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a><span class="al">![](images/projects/rainfall-changepoint.jpg)</span>{fig-alt="Three stacked annual rainfall series for the Sahel, Guinea Savanna and Coastal zones, each with its estimated change-point marked and the posterior change-point density drawn beneath."}</span>
-<span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb1-73"><a href="#cb1-73" aria-hidden="true" tabindex="-1"></a>::: {.g-col-12 .g-col-md-9}</span>
-<span id="cb1-74"><a href="#cb1-74" aria-hidden="true" tabindex="-1"></a>A hierarchical Bayesian change-point analysis of 74 years of precipitation</span>
-<span id="cb1-75"><a href="#cb1-75" aria-hidden="true" tabindex="-1"></a>(1950–2023) across nine meteorological stations in Nigeria's three climate</span>
-<span id="cb1-76"><a href="#cb1-76" aria-hidden="true" tabindex="-1"></a>zones, written for an IEEE conference paper. PyMC and NUTS, with partial pooling</span>
-<span id="cb1-77"><a href="#cb1-77" aria-hidden="true" tabindex="-1"></a>of change-point timing across zones through shared hyperpriors and a</span>
-<span id="cb1-78"><a href="#cb1-78" aria-hidden="true" tabindex="-1"></a>non-centered parameterisation.</span>
-<span id="cb1-79"><a href="#cb1-79" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-80"><a href="#cb1-80" aria-hidden="true" tabindex="-1"></a>The finding worth stating: the transitions are **coherent but asynchronous** —</span>
-<span id="cb1-81"><a href="#cb1-81" aria-hidden="true" tabindex="-1"></a>Sahel breaks in 1958, Guinea Savanna in 2016, Coastal in 2015, with the</span>
-<span id="cb1-82"><a href="#cb1-82" aria-hidden="true" tabindex="-1"></a>hierarchical group estimate at 1989. The Coastal 94% HDI spans 1996–2022, which</span>
-<span id="cb1-83"><a href="#cb1-83" aria-hidden="true" tabindex="-1"></a>is wide enough to be honest about how little that zone's timing is pinned down.</span>
-<span id="cb1-84"><a href="#cb1-84" aria-hidden="true" tabindex="-1"></a>The no-change-point null is decisively rejected in every zone by PSIS-LOO.</span>
-<span id="cb1-85"><a href="#cb1-85" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-86"><a href="#cb1-86" aria-hidden="true" tabindex="-1"></a>Priors are weakly informative and each one is justified in a table in the</span>
-<span id="cb1-87"><a href="#cb1-87" aria-hidden="true" tabindex="-1"></a>README. Pre-computed MCMC traces ship with the repository, so the figures can be</span>
-<span id="cb1-88"><a href="#cb1-88" aria-hidden="true" tabindex="-1"></a>regenerated without re-running the sampler — the same instinct as <span class="in">`_freeze`</span> on</span>
-<span id="cb1-89"><a href="#cb1-89" aria-hidden="true" tabindex="-1"></a>this site.</span>
-<span id="cb1-90"><a href="#cb1-90" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb1-91"><a href="#cb1-91" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb1-92"><a href="#cb1-92" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-93"><a href="#cb1-93" aria-hidden="true" tabindex="-1"></a><span class="fu">### [Soccer: Bayesian World Cup prediction](https://github.com/batestguy/soccer-eurovsSA)</span></span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a><span class="fu">## AI and machine learning engineering</span></span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a><span class="fu">### [DTM Sentinel: displacement monitoring](https://github.com/batestguy/nigeria-idp-drift-monitor)</span></span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>::: {.grid}</span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>::: {.g-col-12 .g-col-md-3}</span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a><span class="al">![](images/projects/dtm-sentinel.jpg)</span>{fig-alt="A frame from the demo video. The North-East total rose 1.5 percent, from 2,333,190 to 2,368,731, while Gombi in Adamawa rose 80 percent, from 7,170 to 12,931."}</span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>::: {.g-col-12 .g-col-md-9}</span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>Checks each new round of IOM's displacement figures for Nigeria against every</span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>area's own past, and passes unusual changes to a person. In the latest rounds the</span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>North-East total rose 1.5% while Gombi's count rose 80%, which the total hides.</span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>It checked 306 totals and raised 13 alerts. **No one has judged those alerts yet,</span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>so I claim no accuracy.**</span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>The engineering is the point: versioned data and models, a recorded approval for</span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a>each model, rollback, and a recovery drill that rebuilt the approved model exactly</span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a>on an empty machine. *Python, MLflow, DVC, DuckDB, FastAPI, Docker, Databricks,</span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a>GitHub Actions.*</span>
+<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a>**[Three-minute demo](https://batestguy.github.io/nigeria-idp-drift-monitor/demo/)** ·</span>
+<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a>**[Live monitor](https://batestguy.github.io/nigeria-idp-drift-monitor/)**</span>
+<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a><span class="fu">### [Disability Rights Assistant](https://github.com/batestguy/NGOdisabilityRAG)</span></span>
+<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a>::: {.grid}</span>
+<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a>::: {.g-col-12 .g-col-md-3}</span>
+<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a><span class="al">![](images/projects/disability-rights-assistant.jpg)</span>{fig-alt="The assistant answering a question about work, quoting clause 29 of the Disability Act under a national helpline number, with language and accessibility settings on the left."}</span>
+<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a>::: {.g-col-12 .g-col-md-9}</span>
+<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a>Answers questions on Nigeria's Disability Act and Constitution in five languages,</span>
+<span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1"></a>and checks every quotation against its source. It finds the right passage for</span>
+<span id="cb1-73"><a href="#cb1-73" aria-hidden="true" tabindex="-1"></a>63–65% of questions it had not seen. It works by voice, keyboard and screen</span>
+<span id="cb1-74"><a href="#cb1-74" aria-hidden="true" tabindex="-1"></a>reader, and offline on Android. Not yet reviewed by a lawyer. *LangChain,</span>
+<span id="cb1-75"><a href="#cb1-75" aria-hidden="true" tabindex="-1"></a>LangGraph, FAISS, scikit-learn, DeepSeek, Gemini, ONNX Runtime, Kotlin.*</span>
+<span id="cb1-76"><a href="#cb1-76" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-77"><a href="#cb1-77" aria-hidden="true" tabindex="-1"></a>**[Open the app](https://ngodisabilityrag.onrender.com)**</span>
+<span id="cb1-78"><a href="#cb1-78" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-79"><a href="#cb1-79" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-80"><a href="#cb1-80" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-81"><a href="#cb1-81" aria-hidden="true" tabindex="-1"></a><span class="fu">### [CombatFinRiskAfrica: fraud and credit risk](https://github.com/batestguy/CombatFinRiskAfrica)</span></span>
+<span id="cb1-82"><a href="#cb1-82" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-83"><a href="#cb1-83" aria-hidden="true" tabindex="-1"></a>::: {.grid}</span>
+<span id="cb1-84"><a href="#cb1-84" aria-hidden="true" tabindex="-1"></a>::: {.g-col-12 .g-col-md-3}</span>
+<span id="cb1-85"><a href="#cb1-85" aria-hidden="true" tabindex="-1"></a><span class="al">![](images/projects/combatfinrisk.jpg)</span>{fig-alt="The payment review screen, marked as a synthetic demo, with five fictional open cases and a weekly workload falling from 70 to 35."}</span>
+<span id="cb1-86"><a href="#cb1-86" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-87"><a href="#cb1-87" aria-hidden="true" tabindex="-1"></a>::: {.g-col-12 .g-col-md-9}</span>
+<span id="cb1-88"><a href="#cb1-88" aria-hidden="true" tabindex="-1"></a>A fraud and credit-risk desk that shows its evidence. The credit model scores an</span>
+<span id="cb1-89"><a href="#cb1-89" aria-hidden="true" tabindex="-1"></a>AUC of 0.6685 on 518,334 later loans, a modest result stated as it is. An AI</span>
+<span id="cb1-90"><a href="#cb1-90" aria-hidden="true" tabindex="-1"></a>assistant drafts case notes, and each draft is checked before anyone sees it: in</span>
+<span id="cb1-91"><a href="#cb1-91" aria-hidden="true" tabindex="-1"></a>six live tests, all three altered drafts were caught. The payment cases are</span>
+<span id="cb1-92"><a href="#cb1-92" aria-hidden="true" tabindex="-1"></a>fictional. *LightGBM, dbt, PostgreSQL, MLflow, Evidently, LangGraph, DeepSeek,</span>
+<span id="cb1-93"><a href="#cb1-93" aria-hidden="true" tabindex="-1"></a>Docker.*</span>
 <span id="cb1-94"><a href="#cb1-94" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-95"><a href="#cb1-95" aria-hidden="true" tabindex="-1"></a>::: {.grid}</span>
-<span id="cb1-96"><a href="#cb1-96" aria-hidden="true" tabindex="-1"></a>::: {.g-col-12 .g-col-md-3}</span>
-<span id="cb1-97"><a href="#cb1-97" aria-hidden="true" tabindex="-1"></a><span class="al">![](images/projects/soccer-euro-sa.svg)</span>{fig-alt="Card reading EvS, Causal DAG"}</span>
-<span id="cb1-98"><a href="#cb1-98" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb1-99"><a href="#cb1-99" aria-hidden="true" tabindex="-1"></a>::: {.g-col-12 .g-col-md-9}</span>
-<span id="cb1-100"><a href="#cb1-100" aria-hidden="true" tabindex="-1"></a>Europe versus South America, worked as a causal problem before a predictive one.</span>
-<span id="cb1-101"><a href="#cb1-101" aria-hidden="true" tabindex="-1"></a>Currently at stage one: the causal DAG, the implied conditional independencies,</span>
-<span id="cb1-102"><a href="#cb1-102" aria-hidden="true" tabindex="-1"></a>and an explicit identification statement, with latent team strength modelled as</span>
-<span id="cb1-103"><a href="#cb1-103" aria-hidden="true" tabindex="-1"></a>an unobserved node.</span>
-<span id="cb1-104"><a href="#cb1-104" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-105"><a href="#cb1-105" aria-hidden="true" tabindex="-1"></a>**Early and incomplete** — the DAG and its validation exist, the model does not</span>
-<span id="cb1-106"><a href="#cb1-106" aria-hidden="true" tabindex="-1"></a>yet. It is here because the ordering is the point: the identification argument is</span>
-<span id="cb1-107"><a href="#cb1-107" aria-hidden="true" tabindex="-1"></a>written down before anything is fitted.</span>
-<span id="cb1-108"><a href="#cb1-108" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb1-109"><a href="#cb1-109" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb1-110"><a href="#cb1-110" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-111"><a href="#cb1-111" aria-hidden="true" tabindex="-1"></a><span class="fu">## Software built for someone else to use</span></span>
-<span id="cb1-112"><a href="#cb1-112" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-113"><a href="#cb1-113" aria-hidden="true" tabindex="-1"></a><span class="fu">### [ATBU Academic Planning Portal](https://github.com/batestguy/atbu-proflist-nuc-updates)</span></span>
-<span id="cb1-114"><a href="#cb1-114" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-115"><a href="#cb1-115" aria-hidden="true" tabindex="-1"></a>::: {.grid}</span>
-<span id="cb1-116"><a href="#cb1-116" aria-hidden="true" tabindex="-1"></a>::: {.g-col-12 .g-col-md-3}</span>
-<span id="cb1-117"><a href="#cb1-117" aria-hidden="true" tabindex="-1"></a><span class="al">![](images/projects/atbu-portal.jpg)</span>{fig-alt="The app's dashboard, with the ATBU crest and a navigation sidebar down the left, and counters across the top reading 223 total professors, 216 active, 7 retired, 9 faculties and 75 departments above charts by faculty and by gender."}</span>
-<span id="cb1-118"><a href="#cb1-118" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb1-119"><a href="#cb1-119" aria-hidden="true" tabindex="-1"></a>::: {.g-col-12 .g-col-md-9}</span>
-<span id="cb1-120"><a href="#cb1-120" aria-hidden="true" tabindex="-1"></a>A desktop application managing 223 professor records for the Director of</span>
-<span id="cb1-121"><a href="#cb1-121" aria-hidden="true" tabindex="-1"></a>Academic Planning at Abubakar Tafawa Balewa University. Python and Flet over</span>
-<span id="cb1-122"><a href="#cb1-122" aria-hidden="true" tabindex="-1"></a>SQLite, packaged as a Windows executable for a non-technical user.</span>
-<span id="cb1-123"><a href="#cb1-123" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-124"><a href="#cb1-124" aria-hidden="true" tabindex="-1"></a>The part that mattered was the export: the National Universities Commission</span>
-<span id="cb1-125"><a href="#cb1-125" aria-hidden="true" tabindex="-1"></a>requires a specific Excel layout for professor-list updates, and producing it by</span>
-<span id="cb1-126"><a href="#cb1-126" aria-hidden="true" tabindex="-1"></a>hand for accreditation is where the errors were coming from. The app generates it</span>
-<span id="cb1-127"><a href="#cb1-127" aria-hidden="true" tabindex="-1"></a>directly, and imports the three-section Excel format the university already used.</span>
-<span id="cb1-128"><a href="#cb1-128" aria-hidden="true" tabindex="-1"></a>Editing is password-protected with bcrypt, and the database backs up in one click.</span>
-<span id="cb1-129"><a href="#cb1-129" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb1-130"><a href="#cb1-130" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-95"><a href="#cb1-95" aria-hidden="true" tabindex="-1"></a>**[Open the app](https://batestguy.github.io/CombatFinRiskAfrica/)**</span>
+<span id="cb1-96"><a href="#cb1-96" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-97"><a href="#cb1-97" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-98"><a href="#cb1-98" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-99"><a href="#cb1-99" aria-hidden="true" tabindex="-1"></a><span class="fu">### [Saurara: Hausa speech to English text](https://github.com/batestguy/saurara-transcription-app)</span></span>
+<span id="cb1-100"><a href="#cb1-100" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-101"><a href="#cb1-101" aria-hidden="true" tabindex="-1"></a>::: {.grid}</span>
+<span id="cb1-102"><a href="#cb1-102" aria-hidden="true" tabindex="-1"></a>::: {.g-col-12 .g-col-md-3}</span>
+<span id="cb1-103"><a href="#cb1-103" aria-hidden="true" tabindex="-1"></a><span class="al">![](images/projects/saurara.jpg)</span>{fig-alt="Three phone screens: recording an interview, correcting the Hausa text beside its audio, and reading the English draft."}</span>
+<span id="cb1-104"><a href="#cb1-104" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-105"><a href="#cb1-105" aria-hidden="true" tabindex="-1"></a>::: {.g-col-12 .g-col-md-9}</span>
+<span id="cb1-106"><a href="#cb1-106" aria-hidden="true" tabindex="-1"></a>An Android app that turns a Hausa interview into text on the phone itself, with no</span>
+<span id="cb1-107"><a href="#cb1-107" aria-hidden="true" tabindex="-1"></a>internet, for a person to correct by ear before an English draft is made. The</span>
+<span id="cb1-108"><a href="#cb1-108" aria-hidden="true" tabindex="-1"></a>first draft gets 34.5% of words wrong (95% CI 30.3–39.1), which is why every part</span>
+<span id="cb1-109"><a href="#cb1-109" aria-hidden="true" tabindex="-1"></a>is checked by a person. Trial version 1.3. *sherpa-onnx, ONNX Runtime, Kotlin,</span>
+<span id="cb1-110"><a href="#cb1-110" aria-hidden="true" tabindex="-1"></a>LangGraph, Cloudflare.*</span>
+<span id="cb1-111"><a href="#cb1-111" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-112"><a href="#cb1-112" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-113"><a href="#cb1-113" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-114"><a href="#cb1-114" aria-hidden="true" tabindex="-1"></a><span class="fu">### [Price intelligence pipeline](https://github.com/batestguy/tobacco-price-intelligence)</span></span>
+<span id="cb1-115"><a href="#cb1-115" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-116"><a href="#cb1-116" aria-hidden="true" tabindex="-1"></a>::: {.grid}</span>
+<span id="cb1-117"><a href="#cb1-117" aria-hidden="true" tabindex="-1"></a>::: {.g-col-12 .g-col-md-3}</span>
+<span id="cb1-118"><a href="#cb1-118" aria-hidden="true" tabindex="-1"></a><span class="al">![](images/projects/price-intelligence.jpg)</span>{fig-alt="The executive page, recommending small price changes by product, above the naira rate, inflation, consumer sentiment and a news crisis score."}</span>
+<span id="cb1-119"><a href="#cb1-119" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-120"><a href="#cb1-120" aria-hidden="true" tabindex="-1"></a>::: {.g-col-12 .g-col-md-9}</span>
+<span id="cb1-121"><a href="#cb1-121" aria-hidden="true" tabindex="-1"></a>Collects market data and news twice a day and retrains weekly. The demand forecast</span>
+<span id="cb1-122"><a href="#cb1-122" aria-hidden="true" tabindex="-1"></a>misses by 10.9%, against 13.8% for a naive baseline, and a fine-tuned FinBERT</span>
+<span id="cb1-123"><a href="#cb1-123" aria-hidden="true" tabindex="-1"></a>reads news tone at 76.8% accuracy against 71.0%. The sales data are synthetic.</span>
+<span id="cb1-124"><a href="#cb1-124" aria-hidden="true" tabindex="-1"></a>*XGBoost, Hugging Face Transformers, Supabase, Streamlit, GitHub Actions.*</span>
+<span id="cb1-125"><a href="#cb1-125" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-126"><a href="#cb1-126" aria-hidden="true" tabindex="-1"></a>**[Open the dashboard](https://tobacco-price-intelligence.streamlit.app)**</span>
+<span id="cb1-127"><a href="#cb1-127" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-128"><a href="#cb1-128" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-129"><a href="#cb1-129" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-130"><a href="#cb1-130" aria-hidden="true" tabindex="-1"></a><span class="fu">## Research and modelling</span></span>
 <span id="cb1-131"><a href="#cb1-131" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-132"><a href="#cb1-132" aria-hidden="true" tabindex="-1"></a><span class="fu">### [PRP Command Center](https://github.com/batestguy/prp-command-center)</span></span>
+<span id="cb1-132"><a href="#cb1-132" aria-hidden="true" tabindex="-1"></a><span class="fu">### [Messi vs Ronaldo — the weighted case](https://github.com/batestguy/messi-vs-ronaldo-r)</span></span>
 <span id="cb1-133"><a href="#cb1-133" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-134"><a href="#cb1-134" aria-hidden="true" tabindex="-1"></a>::: {.grid}</span>
 <span id="cb1-135"><a href="#cb1-135" aria-hidden="true" tabindex="-1"></a>::: {.g-col-12 .g-col-md-3}</span>
-<span id="cb1-136"><a href="#cb1-136" aria-hidden="true" tabindex="-1"></a><span class="al">![](images/projects/prp-command-center.jpg)</span>{fig-alt="The dashboard showing a Bauchi State ward map drawn as inline SVG, a scrollable list of local government areas down the left, and an executive summary panel counting 212 wards on the right."}</span>
+<span id="cb1-136"><a href="#cb1-136" aria-hidden="true" tabindex="-1"></a><span class="al">![](images/projects/messi-vs-ronaldo.jpg)</span>{fig-alt="The dashboard's overview tab, with Messi and Ronaldo side by side above their club histories, and metric cards giving weighted goals per 90 of 0.1337 against 0.0384."}</span>
 <span id="cb1-137"><a href="#cb1-137" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb1-138"><a href="#cb1-138" aria-hidden="true" tabindex="-1"></a>::: {.g-col-12 .g-col-md-9}</span>
-<span id="cb1-139"><a href="#cb1-139" aria-hidden="true" tabindex="-1"></a>A single-file, zero-dependency operations dashboard covering 20 local government</span>
-<span id="cb1-140"><a href="#cb1-140" aria-hidden="true" tabindex="-1"></a>areas and 212 wards in Bauchi State, with real GRID3 geography rendered as</span>
-<span id="cb1-141"><a href="#cb1-141" aria-hidden="true" tabindex="-1"></a>inline SVG.</span>
-<span id="cb1-142"><a href="#cb1-142" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-143"><a href="#cb1-143" aria-hidden="true" tabindex="-1"></a>The constraint drove the design: **no network requests at all**, so it works on</span>
-<span id="cb1-144"><a href="#cb1-144" aria-hidden="true" tabindex="-1"></a>a laptop in a room with no connection, which is the room it was built for. Ward</span>
-<span id="cb1-145"><a href="#cb1-145" aria-hidden="true" tabindex="-1"></a>status is derived from the clock rather than fetched.</span>
-<span id="cb1-146"><a href="#cb1-146" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb1-147"><a href="#cb1-147" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb1-148"><a href="#cb1-148" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-149"><a href="#cb1-149" aria-hidden="true" tabindex="-1"></a><span class="fu">### [Kaduna Solar Lead Gen](https://github.com/batestguy/kaduna-solar-lead-gen)</span></span>
-<span id="cb1-150"><a href="#cb1-150" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-151"><a href="#cb1-151" aria-hidden="true" tabindex="-1"></a>::: {.grid}</span>
-<span id="cb1-152"><a href="#cb1-152" aria-hidden="true" tabindex="-1"></a>::: {.g-col-12 .g-col-md-3}</span>
-<span id="cb1-153"><a href="#cb1-153" aria-hidden="true" tabindex="-1"></a><span class="al">![](images/projects/kaduna-solar.jpg)</span>{fig-alt="The app's home screen, headed turn diesel spend into solar pipeline, with counters for fifty live leads and monthly diesel exposure of twelve point seven million naira split across exposure bands."}</span>
-<span id="cb1-154"><a href="#cb1-154" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb1-155"><a href="#cb1-155" aria-hidden="true" tabindex="-1"></a>::: {.g-col-12 .g-col-md-9}</span>
-<span id="cb1-156"><a href="#cb1-156" aria-hidden="true" tabindex="-1"></a>A Streamlit app that pulls real business locations from OpenStreetMap and turns</span>
-<span id="cb1-157"><a href="#cb1-157" aria-hidden="true" tabindex="-1"></a>them into qualified solar-installation leads with a generated pitch per prospect.</span>
-<span id="cb1-158"><a href="#cb1-158" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-139"><a href="#cb1-139" aria-hidden="true" tabindex="-1"></a>An R Shiny dashboard that compares the two on **difficulty-adjusted** scoring</span>
+<span id="cb1-140"><a href="#cb1-140" aria-hidden="true" tabindex="-1"></a>rather than raw totals. Opponent Elo, venue, competition stage and away status</span>
+<span id="cb1-141"><a href="#cb1-141" aria-hidden="true" tabindex="-1"></a>are compressed into one difficulty score by a single global FAMD, and goals are</span>
+<span id="cb1-142"><a href="#cb1-142" aria-hidden="true" tabindex="-1"></a>weighted by it. The denominator is every valid minute — 2,201 appearances and</span>
+<span id="cb1-143"><a href="#cb1-143" aria-hidden="true" tabindex="-1"></a>181,081 minutes, with all 1,063 scoreless appearances kept in, which is where</span>
+<span id="cb1-144"><a href="#cb1-144" aria-hidden="true" tabindex="-1"></a>most comparisons quietly cheat.</span>
+<span id="cb1-145"><a href="#cb1-145" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-146"><a href="#cb1-146" aria-hidden="true" tabindex="-1"></a>The result is the reason the project is worth reading. On the weighted index per</span>
+<span id="cb1-147"><a href="#cb1-147" aria-hidden="true" tabindex="-1"></a>90 the gap is **+0.0953 in Messi's favour** (0.1337 against 0.0384), and a seeded</span>
+<span id="cb1-148"><a href="#cb1-148" aria-hidden="true" tabindex="-1"></a>10,000-resample match bootstrap puts **96% of resampled differences above zero**</span>
+<span id="cb1-149"><a href="#cb1-149" aria-hidden="true" tabindex="-1"></a>— but the 95% percentile interval is **[−0.0120, +0.1999]**, which crosses it.</span>
+<span id="cb1-150"><a href="#cb1-150" aria-hidden="true" tabindex="-1"></a>The dashboard reports both numbers side by side and refuses to print a</span>
+<span id="cb1-151"><a href="#cb1-151" aria-hidden="true" tabindex="-1"></a>significance verdict or a winner badge. Cohen's *d* is +0.090.</span>
+<span id="cb1-152"><a href="#cb1-152" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-153"><a href="#cb1-153" aria-hidden="true" tabindex="-1"></a>It is a fixed 2002–2026 research snapshot, not a live feed of career totals, and</span>
+<span id="cb1-154"><a href="#cb1-154" aria-hidden="true" tabindex="-1"></a>the limitations section says so in seven bullets. Runs from a precomputed bundle</span>
+<span id="cb1-155"><a href="#cb1-155" aria-hidden="true" tabindex="-1"></a>rather than scraping at startup; the container is pinned by digest and runs</span>
+<span id="cb1-156"><a href="#cb1-156" aria-hidden="true" tabindex="-1"></a>non-root.</span>
+<span id="cb1-157"><a href="#cb1-157" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-158"><a href="#cb1-158" aria-hidden="true" tabindex="-1"></a>**[Open the live dashboard](https://qqxot9-batest-hommie.shinyapps.io/messi-vs-ronaldo-r/)**</span>
 <span id="cb1-159"><a href="#cb1-159" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb1-160"><a href="#cb1-160" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-161"><a href="#cb1-161" aria-hidden="true" tabindex="-1"></a><span class="fu">## Tools</span></span>
-<span id="cb1-162"><a href="#cb1-162" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-163"><a href="#cb1-163" aria-hidden="true" tabindex="-1"></a><span class="fu">### [Silman endgame Anki deck](https://github.com/batestguy/anki-cards-chess-endgame-silman)</span></span>
-<span id="cb1-164"><a href="#cb1-164" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-165"><a href="#cb1-165" aria-hidden="true" tabindex="-1"></a>::: {.grid}</span>
-<span id="cb1-166"><a href="#cb1-166" aria-hidden="true" tabindex="-1"></a>::: {.g-col-12 .g-col-md-3}</span>
-<span id="cb1-167"><a href="#cb1-167" aria-hidden="true" tabindex="-1"></a><span class="al">![](images/projects/silman-anki.svg)</span>{fig-alt="Card reading SIL, Anki deck"}</span>
-<span id="cb1-168"><a href="#cb1-168" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb1-169"><a href="#cb1-169" aria-hidden="true" tabindex="-1"></a>::: {.g-col-12 .g-col-md-9}</span>
-<span id="cb1-170"><a href="#cb1-170" aria-hidden="true" tabindex="-1"></a>A generator that turns Jeremy Silman's *Complete Endgame Course* into **3,214</span>
-<span id="cb1-171"><a href="#cb1-171" aria-hidden="true" tabindex="-1"></a>Anki flashcards**, graded from beginner to expert so the deck can be studied in</span>
-<span id="cb1-172"><a href="#cb1-172" aria-hidden="true" tabindex="-1"></a>the rating-band order the book is organised around. Written because I wanted to</span>
-<span id="cb1-173"><a href="#cb1-173" aria-hidden="true" tabindex="-1"></a>drill the endgames and typing them by hand was not going to happen.</span>
-<span id="cb1-174"><a href="#cb1-174" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb1-175"><a href="#cb1-175" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb1-176"><a href="#cb1-176" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-177"><a href="#cb1-177" aria-hidden="true" tabindex="-1"></a><span class="fu">### [This website](https://github.com/batestguy/QuartoWebsite-blog-others)</span></span>
-<span id="cb1-178"><a href="#cb1-178" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-179"><a href="#cb1-179" aria-hidden="true" tabindex="-1"></a>::: {.grid}</span>
-<span id="cb1-180"><a href="#cb1-180" aria-hidden="true" tabindex="-1"></a>::: {.g-col-12 .g-col-md-3}</span>
-<span id="cb1-181"><a href="#cb1-181" aria-hidden="true" tabindex="-1"></a><span class="al">![](images/projects/this-website.jpg)</span>{fig-alt="This site's home page, showing the navigation bar and the four content streams laid out in two columns beneath the opening statement."}</span>
-<span id="cb1-182"><a href="#cb1-182" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb1-183"><a href="#cb1-183" aria-hidden="true" tabindex="-1"></a>::: {.g-col-12 .g-col-md-9}</span>
-<span id="cb1-184"><a href="#cb1-184" aria-hidden="true" tabindex="-1"></a>The source of everything you are reading, execution cache included. Posts run in</span>
-<span id="cb1-185"><a href="#cb1-185" aria-hidden="true" tabindex="-1"></a>R or Python, one engine per post, and every published result is frozen at</span>
-<span id="cb1-186"><a href="#cb1-186" aria-hidden="true" tabindex="-1"></a>publication so a package upgrade cannot silently change a figure years later.</span>
-<span id="cb1-187"><a href="#cb1-187" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb1-188"><a href="#cb1-188" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-160"><a href="#cb1-160" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-161"><a href="#cb1-161" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-162"><a href="#cb1-162" aria-hidden="true" tabindex="-1"></a><span class="fu">### [Bayesian Change-Point Detection in Nigerian Rainfall](https://github.com/batestguy/Bayesian-Change-Point-Detection-in-Nigerian-Rainfall-Patterns-A-Hierarchical-Analysis-Climate-Zones)</span></span>
+<span id="cb1-163"><a href="#cb1-163" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-164"><a href="#cb1-164" aria-hidden="true" tabindex="-1"></a>::: {.grid}</span>
+<span id="cb1-165"><a href="#cb1-165" aria-hidden="true" tabindex="-1"></a>::: {.g-col-12 .g-col-md-3}</span>
+<span id="cb1-166"><a href="#cb1-166" aria-hidden="true" tabindex="-1"></a><span class="al">![](images/projects/rainfall-changepoint.jpg)</span>{fig-alt="Three stacked annual rainfall series for the Sahel, Guinea Savanna and Coastal zones, each with its estimated change-point marked and the posterior change-point density drawn beneath."}</span>
+<span id="cb1-167"><a href="#cb1-167" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-168"><a href="#cb1-168" aria-hidden="true" tabindex="-1"></a>::: {.g-col-12 .g-col-md-9}</span>
+<span id="cb1-169"><a href="#cb1-169" aria-hidden="true" tabindex="-1"></a>A hierarchical Bayesian change-point analysis of 74 years of precipitation</span>
+<span id="cb1-170"><a href="#cb1-170" aria-hidden="true" tabindex="-1"></a>(1950–2023) across nine meteorological stations in Nigeria's three climate</span>
+<span id="cb1-171"><a href="#cb1-171" aria-hidden="true" tabindex="-1"></a>zones, written for an IEEE conference paper. PyMC and NUTS, with partial pooling</span>
+<span id="cb1-172"><a href="#cb1-172" aria-hidden="true" tabindex="-1"></a>of change-point timing across zones through shared hyperpriors and a</span>
+<span id="cb1-173"><a href="#cb1-173" aria-hidden="true" tabindex="-1"></a>non-centered parameterisation.</span>
+<span id="cb1-174"><a href="#cb1-174" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-175"><a href="#cb1-175" aria-hidden="true" tabindex="-1"></a>The finding worth stating: the transitions are **coherent but asynchronous** —</span>
+<span id="cb1-176"><a href="#cb1-176" aria-hidden="true" tabindex="-1"></a>Sahel breaks in 1958, Guinea Savanna in 2016, Coastal in 2015, with the</span>
+<span id="cb1-177"><a href="#cb1-177" aria-hidden="true" tabindex="-1"></a>hierarchical group estimate at 1989. The Coastal 94% HDI spans 1996–2022, which</span>
+<span id="cb1-178"><a href="#cb1-178" aria-hidden="true" tabindex="-1"></a>is wide enough to be honest about how little that zone's timing is pinned down.</span>
+<span id="cb1-179"><a href="#cb1-179" aria-hidden="true" tabindex="-1"></a>The no-change-point null is decisively rejected in every zone by PSIS-LOO.</span>
+<span id="cb1-180"><a href="#cb1-180" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-181"><a href="#cb1-181" aria-hidden="true" tabindex="-1"></a>Priors are weakly informative and each one is justified in a table in the</span>
+<span id="cb1-182"><a href="#cb1-182" aria-hidden="true" tabindex="-1"></a>README. Pre-computed MCMC traces ship with the repository, so the figures can be</span>
+<span id="cb1-183"><a href="#cb1-183" aria-hidden="true" tabindex="-1"></a>regenerated without re-running the sampler — the same instinct as <span class="in">`_freeze`</span> on</span>
+<span id="cb1-184"><a href="#cb1-184" aria-hidden="true" tabindex="-1"></a>this site.</span>
+<span id="cb1-185"><a href="#cb1-185" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-186"><a href="#cb1-186" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-187"><a href="#cb1-187" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-188"><a href="#cb1-188" aria-hidden="true" tabindex="-1"></a><span class="fu">### [Bayesian World Cup prediction](https://github.com/batestguy/soccer-eurovsSA)</span></span>
 <span id="cb1-189"><a href="#cb1-189" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-190"><a href="#cb1-190" aria-hidden="true" tabindex="-1"></a>---</span>
-<span id="cb1-191"><a href="#cb1-191" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-192"><a href="#cb1-192" aria-hidden="true" tabindex="-1"></a>More work — including client and consultancy material that is not open</span>
-<span id="cb1-193"><a href="#cb1-193" aria-hidden="true" tabindex="-1"></a>source — is in my</span>
-<span id="cb1-194"><a href="#cb1-194" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">portfolio folder</span><span class="co">](https://drive.google.com/drive/folders/1l5uobehrebTQ8poBU1_2HwqwlgVnWkR1)</span>,</span>
-<span id="cb1-195"><a href="#cb1-195" aria-hidden="true" tabindex="-1"></a>and anything public is on <span class="co">[</span><span class="ot">GitHub</span><span class="co">](https://github.com/batestguy)</span>.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb1-190"><a href="#cb1-190" aria-hidden="true" tabindex="-1"></a>::: {.grid}</span>
+<span id="cb1-191"><a href="#cb1-191" aria-hidden="true" tabindex="-1"></a>::: {.g-col-12 .g-col-md-3}</span>
+<span id="cb1-192"><a href="#cb1-192" aria-hidden="true" tabindex="-1"></a><span class="al">![](images/projects/soccer-world-cup.jpg)</span>{fig-alt="Monthly team strength since the early 1990s, with a fitted trend for South American teams above the trend for European teams."}</span>
+<span id="cb1-193"><a href="#cb1-193" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-194"><a href="#cb1-194" aria-hidden="true" tabindex="-1"></a>::: {.g-col-12 .g-col-md-9}</span>
+<span id="cb1-195"><a href="#cb1-195" aria-hidden="true" tabindex="-1"></a>Europe versus South America, worked as a causal problem before a predictive one.</span>
+<span id="cb1-196"><a href="#cb1-196" aria-hidden="true" tabindex="-1"></a>The causal graph came first; the model followed, fitted to 22 World Cups and run</span>
+<span id="cb1-197"><a href="#cb1-197" aria-hidden="true" tabindex="-1"></a>through 50,000 simulated tournaments. Teams with little history borrow strength</span>
+<span id="cb1-198"><a href="#cb1-198" aria-hidden="true" tabindex="-1"></a>from the rest, and the app lets you ask what would change if a factor were set by</span>
+<span id="cb1-199"><a href="#cb1-199" aria-hidden="true" tabindex="-1"></a>hand. *PyMC, NumPyro, ArviZ, NetworkX, Gradio.*</span>
+<span id="cb1-200"><a href="#cb1-200" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-201"><a href="#cb1-201" aria-hidden="true" tabindex="-1"></a>**[Open the app](https://bayesian-world-cup-prediction.onrender.com)**</span>
+<span id="cb1-202"><a href="#cb1-202" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-203"><a href="#cb1-203" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-204"><a href="#cb1-204" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-205"><a href="#cb1-205" aria-hidden="true" tabindex="-1"></a><span class="fu">## Software built for someone else to use</span></span>
+<span id="cb1-206"><a href="#cb1-206" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-207"><a href="#cb1-207" aria-hidden="true" tabindex="-1"></a><span class="fu">### [ATBU Academic Planning Portal](https://github.com/batestguy/atbu-proflist-nuc-updates)</span></span>
+<span id="cb1-208"><a href="#cb1-208" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-209"><a href="#cb1-209" aria-hidden="true" tabindex="-1"></a>::: {.grid}</span>
+<span id="cb1-210"><a href="#cb1-210" aria-hidden="true" tabindex="-1"></a>::: {.g-col-12 .g-col-md-3}</span>
+<span id="cb1-211"><a href="#cb1-211" aria-hidden="true" tabindex="-1"></a><span class="al">![](images/projects/atbu-portal.jpg)</span>{fig-alt="The app's dashboard, with the ATBU crest and a navigation sidebar down the left, and counters across the top reading 223 total professors, 216 active, 7 retired, 9 faculties and 75 departments above charts by faculty and by gender."}</span>
+<span id="cb1-212"><a href="#cb1-212" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-213"><a href="#cb1-213" aria-hidden="true" tabindex="-1"></a>::: {.g-col-12 .g-col-md-9}</span>
+<span id="cb1-214"><a href="#cb1-214" aria-hidden="true" tabindex="-1"></a>A desktop application managing 223 professor records for the Director of</span>
+<span id="cb1-215"><a href="#cb1-215" aria-hidden="true" tabindex="-1"></a>Academic Planning at Abubakar Tafawa Balewa University. Python and Flet over</span>
+<span id="cb1-216"><a href="#cb1-216" aria-hidden="true" tabindex="-1"></a>SQLite, packaged as a Windows executable for a non-technical user.</span>
+<span id="cb1-217"><a href="#cb1-217" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-218"><a href="#cb1-218" aria-hidden="true" tabindex="-1"></a>The part that mattered was the export: the National Universities Commission</span>
+<span id="cb1-219"><a href="#cb1-219" aria-hidden="true" tabindex="-1"></a>requires a specific Excel layout for professor-list updates, and producing it by</span>
+<span id="cb1-220"><a href="#cb1-220" aria-hidden="true" tabindex="-1"></a>hand for accreditation is where the errors were coming from. The app generates it</span>
+<span id="cb1-221"><a href="#cb1-221" aria-hidden="true" tabindex="-1"></a>directly, and imports the three-section Excel format the university already used.</span>
+<span id="cb1-222"><a href="#cb1-222" aria-hidden="true" tabindex="-1"></a>Editing is password-protected with bcrypt, and the database backs up in one click.</span>
+<span id="cb1-223"><a href="#cb1-223" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-224"><a href="#cb1-224" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-225"><a href="#cb1-225" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-226"><a href="#cb1-226" aria-hidden="true" tabindex="-1"></a><span class="fu">### [PRP Command Center](https://github.com/batestguy/prp-command-center)</span></span>
+<span id="cb1-227"><a href="#cb1-227" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-228"><a href="#cb1-228" aria-hidden="true" tabindex="-1"></a>::: {.grid}</span>
+<span id="cb1-229"><a href="#cb1-229" aria-hidden="true" tabindex="-1"></a>::: {.g-col-12 .g-col-md-3}</span>
+<span id="cb1-230"><a href="#cb1-230" aria-hidden="true" tabindex="-1"></a><span class="al">![](images/projects/prp-command-center.jpg)</span>{fig-alt="The dashboard showing a Bauchi State ward map drawn as inline SVG, a scrollable list of local government areas down the left, and an executive summary panel counting 212 wards on the right."}</span>
+<span id="cb1-231"><a href="#cb1-231" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-232"><a href="#cb1-232" aria-hidden="true" tabindex="-1"></a>::: {.g-col-12 .g-col-md-9}</span>
+<span id="cb1-233"><a href="#cb1-233" aria-hidden="true" tabindex="-1"></a>A single-file, zero-dependency operations dashboard covering 20 local government</span>
+<span id="cb1-234"><a href="#cb1-234" aria-hidden="true" tabindex="-1"></a>areas and 212 wards in Bauchi State, with real GRID3 geography rendered as</span>
+<span id="cb1-235"><a href="#cb1-235" aria-hidden="true" tabindex="-1"></a>inline SVG.</span>
+<span id="cb1-236"><a href="#cb1-236" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-237"><a href="#cb1-237" aria-hidden="true" tabindex="-1"></a>The constraint drove the design: **no network requests at all**, so it works on</span>
+<span id="cb1-238"><a href="#cb1-238" aria-hidden="true" tabindex="-1"></a>a laptop in a room with no connection, which is the room it was built for. Ward</span>
+<span id="cb1-239"><a href="#cb1-239" aria-hidden="true" tabindex="-1"></a>status is derived from the clock rather than fetched.</span>
+<span id="cb1-240"><a href="#cb1-240" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-241"><a href="#cb1-241" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-242"><a href="#cb1-242" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-243"><a href="#cb1-243" aria-hidden="true" tabindex="-1"></a><span class="fu">### [Kaduna Solar Lead Gen](https://github.com/batestguy/kaduna-solar-lead-gen)</span></span>
+<span id="cb1-244"><a href="#cb1-244" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-245"><a href="#cb1-245" aria-hidden="true" tabindex="-1"></a>::: {.grid}</span>
+<span id="cb1-246"><a href="#cb1-246" aria-hidden="true" tabindex="-1"></a>::: {.g-col-12 .g-col-md-3}</span>
+<span id="cb1-247"><a href="#cb1-247" aria-hidden="true" tabindex="-1"></a><span class="al">![](images/projects/kaduna-solar.jpg)</span>{fig-alt="The app's home screen, headed turn diesel spend into solar pipeline, with counters for fifty live leads and monthly diesel exposure of twelve point seven million naira split across exposure bands."}</span>
+<span id="cb1-248"><a href="#cb1-248" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-249"><a href="#cb1-249" aria-hidden="true" tabindex="-1"></a>::: {.g-col-12 .g-col-md-9}</span>
+<span id="cb1-250"><a href="#cb1-250" aria-hidden="true" tabindex="-1"></a>A Streamlit app that pulls real business locations from OpenStreetMap and turns</span>
+<span id="cb1-251"><a href="#cb1-251" aria-hidden="true" tabindex="-1"></a>them into qualified solar-installation leads with a generated pitch per prospect.</span>
+<span id="cb1-252"><a href="#cb1-252" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-253"><a href="#cb1-253" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-254"><a href="#cb1-254" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-255"><a href="#cb1-255" aria-hidden="true" tabindex="-1"></a><span class="fu">## Tools</span></span>
+<span id="cb1-256"><a href="#cb1-256" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-257"><a href="#cb1-257" aria-hidden="true" tabindex="-1"></a><span class="fu">### [Silman endgame Anki deck](https://github.com/batestguy/anki-cards-chess-endgame-silman)</span></span>
+<span id="cb1-258"><a href="#cb1-258" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-259"><a href="#cb1-259" aria-hidden="true" tabindex="-1"></a>::: {.grid}</span>
+<span id="cb1-260"><a href="#cb1-260" aria-hidden="true" tabindex="-1"></a>::: {.g-col-12 .g-col-md-3}</span>
+<span id="cb1-261"><a href="#cb1-261" aria-hidden="true" tabindex="-1"></a><span class="al">![](images/projects/silman-anki.svg)</span>{fig-alt="Card reading SIL, Anki deck"}</span>
+<span id="cb1-262"><a href="#cb1-262" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-263"><a href="#cb1-263" aria-hidden="true" tabindex="-1"></a>::: {.g-col-12 .g-col-md-9}</span>
+<span id="cb1-264"><a href="#cb1-264" aria-hidden="true" tabindex="-1"></a>A generator that turns Jeremy Silman's *Complete Endgame Course* into **3,214</span>
+<span id="cb1-265"><a href="#cb1-265" aria-hidden="true" tabindex="-1"></a>Anki flashcards**, graded from beginner to expert so the deck can be studied in</span>
+<span id="cb1-266"><a href="#cb1-266" aria-hidden="true" tabindex="-1"></a>the rating-band order the book is organised around. Written because I wanted to</span>
+<span id="cb1-267"><a href="#cb1-267" aria-hidden="true" tabindex="-1"></a>drill the endgames and typing them by hand was not going to happen.</span>
+<span id="cb1-268"><a href="#cb1-268" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-269"><a href="#cb1-269" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-270"><a href="#cb1-270" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-271"><a href="#cb1-271" aria-hidden="true" tabindex="-1"></a><span class="fu">### [This website](https://github.com/batestguy/QuartoWebsite-blog-others)</span></span>
+<span id="cb1-272"><a href="#cb1-272" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-273"><a href="#cb1-273" aria-hidden="true" tabindex="-1"></a>::: {.grid}</span>
+<span id="cb1-274"><a href="#cb1-274" aria-hidden="true" tabindex="-1"></a>::: {.g-col-12 .g-col-md-3}</span>
+<span id="cb1-275"><a href="#cb1-275" aria-hidden="true" tabindex="-1"></a><span class="al">![](images/projects/this-website.jpg)</span>{fig-alt="This site's home page, showing the navigation bar and the four content streams laid out in two columns beneath the opening statement."}</span>
+<span id="cb1-276"><a href="#cb1-276" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-277"><a href="#cb1-277" aria-hidden="true" tabindex="-1"></a>::: {.g-col-12 .g-col-md-9}</span>
+<span id="cb1-278"><a href="#cb1-278" aria-hidden="true" tabindex="-1"></a>The source of everything you are reading, execution cache included. Posts run in</span>
+<span id="cb1-279"><a href="#cb1-279" aria-hidden="true" tabindex="-1"></a>R or Python, one engine per post, and every published result is frozen at</span>
+<span id="cb1-280"><a href="#cb1-280" aria-hidden="true" tabindex="-1"></a>publication so a package upgrade cannot silently change a figure years later.</span>
+<span id="cb1-281"><a href="#cb1-281" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-282"><a href="#cb1-282" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-283"><a href="#cb1-283" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-284"><a href="#cb1-284" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb1-285"><a href="#cb1-285" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-286"><a href="#cb1-286" aria-hidden="true" tabindex="-1"></a>More work — including client and consultancy material that is not open</span>
+<span id="cb1-287"><a href="#cb1-287" aria-hidden="true" tabindex="-1"></a>source — is in my</span>
+<span id="cb1-288"><a href="#cb1-288" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">portfolio folder</span><span class="co">](https://drive.google.com/drive/folders/1l5uobehrebTQ8poBU1_2HwqwlgVnWkR1)</span>,</span>
+<span id="cb1-289"><a href="#cb1-289" aria-hidden="true" tabindex="-1"></a>and anything public is on <span class="co">[</span><span class="ot">GitHub</span><span class="co">](https://github.com/batestguy)</span>.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer">
@@ -1552,13 +1668,13 @@ Both need code executed to produce the artifact. See the note in CLAUDE.local.md
   </li>  
     <li class="nav-item compact">
     <a class="nav-link" href="./blog.xml">
-      <i class="bi bi-rss" role="img">
+      <i class="bi bi-rss" role="img" aria-label="RSS feed">
 </i> 
     </a>
   </li>  
     <li class="nav-item compact">
     <a class="nav-link" href="https://github.com/batestguy/QuartoWebsite-blog-others">
-      <i class="bi bi-github" role="img">
+      <i class="bi bi-github" role="img" aria-label="Source code on GitHub">
 </i> 
     </a>
   </li>  
